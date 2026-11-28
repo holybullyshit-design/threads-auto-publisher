@@ -44875,10 +44875,13 @@
     "scheduledAt": "2026-11-28T23:29:00.000Z",
     "createdAt": "2026-11-13T23:25:29.380Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18168311407440906",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18168311407440906"
+    ]
   },
   {
     "id": "72353ff5-ed76-4cfd-a4af-89360ebc210a",
