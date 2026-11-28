@@ -12580,7 +12580,7 @@
   },
   {
     "id": "945d6b88-20e9-491e-9c1c-27605a6bb4f2",
-    "status": "scheduled",
+    "status": "publishing",
     "createdAt": "2026-11-20T13:58:42.522Z",
     "handle": "jobs_curator",
     "scheduledAt": "2026-11-28T23:30:00.000Z",
@@ -12631,7 +12631,9 @@
     "imageSha256": "6e2b14b01ade65ecc8c22b92e088c037682c87b692faa15144725e4d634f3f71",
     "checkedAt": "2026-11-20T13:58:42.522Z",
     "updatedAt": "2026-11-20T13:58:42.522Z",
-    "blogUrl": "https://hirecurator.blogspot.com/2026/11/34-6-224127-14.html"
+    "blogUrl": "https://hirecurator.blogspot.com/2026/11/34-6-224127-14.html",
+    "attemptedAt": "2026-11-28T23:31:06.714Z",
+    "error": null
   },
   {
     "id": "f0f2d35d-707d-4b02-85a3-ee8945f9220c",
