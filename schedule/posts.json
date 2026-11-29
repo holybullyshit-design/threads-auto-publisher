@@ -44900,10 +44900,13 @@
     "scheduledAt": "2026-11-29T02:02:00.000Z",
     "createdAt": "2026-11-13T23:26:45.557Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18166977745495882",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18166977745495882"
+    ]
   },
   {
     "id": "ea8b192e-7b6e-4096-9c0b-733052d6c3c2",
