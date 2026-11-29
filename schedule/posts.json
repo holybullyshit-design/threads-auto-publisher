@@ -44947,10 +44947,13 @@
     "scheduledAt": "2026-11-29T07:49:00.000Z",
     "createdAt": "2026-11-13T23:28:01.499Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18161993785513007",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18161993785513007"
+    ]
   },
   {
     "id": "2d9b0020-2df9-49d1-a5a5-3bcbf5eae432",
