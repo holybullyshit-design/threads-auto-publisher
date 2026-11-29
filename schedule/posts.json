@@ -44924,10 +44924,13 @@
     "scheduledAt": "2026-11-29T05:00:00.000Z",
     "createdAt": "2026-11-13T23:27:22.715Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18126311170938785",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18126311170938785"
+    ]
   },
   {
     "id": "ace714cc-55d7-44cf-ae5f-408cdb594f19",
