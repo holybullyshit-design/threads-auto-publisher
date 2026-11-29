@@ -13334,7 +13334,7 @@
   },
   {
     "id": "85bccc79-b20d-4d5a-8de0-ba02d2636942",
-    "status": "reply_pending",
+    "status": "published",
     "createdAt": "2026-11-21T01:09:44.023Z",
     "handle": "hire_masters",
     "scheduledAt": "2026-11-29T00:30:00.000Z",
@@ -13392,7 +13392,10 @@
     "mainUrl": "https://www.threads.com/@hire_masters/post/DgTjEbVmXS4",
     "mainTimestamp": "2026-11-29T00:31:28+0000",
     "replyId": "17979929562154788",
-    "replySentText": "👉 공고문 기준 정리 글은 여기서 확인\nhttps://hirecurator.blogspot.com/2026/11/26-264123-13.html"
+    "replySentText": "👉 공고문 기준 정리 글은 여기서 확인\nhttps://hirecurator.blogspot.com/2026/11/26-264123-13.html",
+    "replyUrl": "https://www.threads.com/@hire_masters/post/DgTjGkmGU8x",
+    "replyTimestamp": "2026-11-29T00:31:42+0000",
+    "publishedAt": "2026-11-29T00:31:48.672Z"
   },
   {
     "id": "37599d77-0254-4288-ac90-257f3e9beadc",
