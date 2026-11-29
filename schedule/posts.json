@@ -50716,10 +50716,13 @@
     "scheduledAt": "2026-11-29T06:44:00.000Z",
     "createdAt": "2026-11-14T02:34:36.229Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18023580563733552",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18023580563733552"
+    ]
   },
   {
     "id": "143b438b-446f-4cd9-9422-065d951e3f65",
