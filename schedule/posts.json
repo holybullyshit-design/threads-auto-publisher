@@ -48783,10 +48783,13 @@
     "scheduledAt": "2026-11-29T06:51:00.000Z",
     "createdAt": "2026-11-14T01:34:12.928Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17926444695445748",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17926444695445748"
+    ]
   },
   {
     "id": "586dc22a-62c3-479e-8bc8-5b621fb646a3",
