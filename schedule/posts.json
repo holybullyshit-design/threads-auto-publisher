@@ -50592,10 +50592,13 @@
     "scheduledAt": "2026-11-28T23:55:00.000Z",
     "createdAt": "2026-11-14T02:32:28.540Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18026839187941087",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18026839187941087"
+    ]
   },
   {
     "id": "cf31a500-f4d7-4b76-b73c-f7384f61d511",
