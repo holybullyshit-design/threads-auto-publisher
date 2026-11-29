@@ -48817,11 +48817,14 @@
     "scheduledAt": "2026-11-29T09:27:00.000Z",
     "createdAt": "2026-11-14T01:35:41.839Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18196514761403736",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18196514761403736"
+    ]
   },
   {
     "id": "b8cc85c3-317a-4e01-bb13-c61d03219a70",
