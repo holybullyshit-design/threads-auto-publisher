@@ -46581,10 +46581,13 @@
     "scheduledAt": "2026-11-29T01:59:00.000Z",
     "createdAt": "2026-11-14T00:25:45.784Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18064673759538761",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18064673759538761"
+    ]
   },
   {
     "id": "71ee98cf-dce2-4f89-8b98-35767f7de30e",
