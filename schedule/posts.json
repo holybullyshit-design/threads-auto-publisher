@@ -46612,10 +46612,13 @@
     "scheduledAt": "2026-11-29T04:11:00.000Z",
     "createdAt": "2026-11-14T00:26:07.364Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17899119882614261",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "17899119882614261"
+    ]
   },
   {
     "id": "a35d429e-97cf-487f-ba3d-deffef6cb410",
