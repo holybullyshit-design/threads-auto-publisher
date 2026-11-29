@@ -50678,10 +50678,13 @@
     "scheduledAt": "2026-11-29T04:28:00.000Z",
     "createdAt": "2026-11-14T02:33:52.456Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17973079026209003",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17973079026209003"
+    ]
   },
   {
     "id": "bbf42a7c-119b-4131-8e45-d6801e7de50a",
