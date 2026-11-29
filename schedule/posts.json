@@ -48736,11 +48736,14 @@
     "scheduledAt": "2026-11-29T03:58:00.000Z",
     "createdAt": "2026-11-14T01:33:12.623Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17905525335378753",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "toneFixed": true
+    "toneFixed": true,
+    "chainPublishedIds": [
+      "17905525335378753"
+    ]
   },
   {
     "id": "c389e49c-71d0-4ecc-8ec2-854c7ffa2c88",
