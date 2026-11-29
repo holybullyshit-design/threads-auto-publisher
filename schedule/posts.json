@@ -48849,10 +48849,13 @@
     "scheduledAt": "2026-11-29T23:36:00.000Z",
     "createdAt": "2026-11-14T01:36:11.974Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18120289694021476",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18120289694021476"
+    ]
   },
   {
     "id": "4c960dc0-7fb2-4dfb-b728-ff31a980ae33",
