@@ -50755,11 +50755,14 @@
     "scheduledAt": "2026-11-29T09:12:00.000Z",
     "createdAt": "2026-11-14T02:35:04.889Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18224325193357873",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18224325193357873"
+    ]
   },
   {
     "id": "c28852ab-1cb7-401e-a1ca-70f67427e76f",
