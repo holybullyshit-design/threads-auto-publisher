@@ -46698,10 +46698,13 @@
     "scheduledAt": "2026-11-30T01:50:00.000Z",
     "createdAt": "2026-11-14T00:28:25.760Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17891861385688846",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17891861385688846"
+    ]
   },
   {
     "id": "29ed3eb2-1f6f-4727-99f0-dbc59277acc2",
