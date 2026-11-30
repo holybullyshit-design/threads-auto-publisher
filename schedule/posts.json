@@ -48991,11 +48991,14 @@
     "scheduledAt": "2026-11-30T10:14:00.000Z",
     "createdAt": "2026-11-14T01:40:00.335Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18034867178919397",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18034867178919397"
+    ]
   },
   {
     "id": "f7082501-3114-4d6b-9b19-c66afd68d528",
