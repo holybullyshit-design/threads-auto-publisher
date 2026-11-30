@@ -50936,8 +50936,9 @@
     "createdAt": "2026-11-14T03:08:18.219Z",
     "publishedAt": null,
     "publishedId": null,
-    "error": null,
+    "error": "An unexpected error has occurred. Please retry your request later. — code 2 — fbtrace_id AYwCtC2CTfzXAIhY14QxlI5",
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "retryCount": 1
   }
 ]
