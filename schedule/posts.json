@@ -50830,10 +50830,13 @@
     "scheduledAt": "2026-11-30T01:13:00.000Z",
     "createdAt": "2026-11-14T02:36:37.963Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17892733758687679",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17892733758687679"
+    ]
   },
   {
     "id": "fec87b1c-bd5b-484f-ba2a-40fb0b4309f7",
