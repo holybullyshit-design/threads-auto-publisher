@@ -536,10 +536,10 @@
     },
     "https://hirecurator.blogspot.com/2026/11/7867-4201-2025.html": {
      "verdict": "NEUTRAL",
-     "coverage": "Discovered - currently not indexed",
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "lastCrawl": "",
-     "checkedAt": "2026-11-29T03:46:28.174Z"
+     "coverage": "Redirect error",
+     "fetch": "REDIRECT_ERROR",
+     "lastCrawl": "2026-11-30T00:48:01Z",
+     "checkedAt": "2026-11-30T02:56:40.134Z"
     },
     "https://hirecurator.blogspot.com/2026/11/6129-24.html": {
      "verdict": "NEUTRAL",
@@ -560,9 +560,9 @@
    "summary": {
     "total": 79,
     "indexed": 0,
-    "redirectError": 38,
+    "redirectError": 39,
     "unknown": 11,
-    "discovered": 21,
+    "discovered": 20,
     "crawledNotIndexed": 9,
     "other": 0,
     "error": 0
@@ -695,15 +695,22 @@
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
      "checkedAt": "2026-11-29T23:02:33.896Z"
+    },
+    "https://hire-masters.blogspot.com/2026/11/ai-2-1231.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "Discovered - currently not indexed",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-11-30T02:56:40.134Z"
     }
    },
    "sitemapSubmittedAt": "2026-11-29T16:58:26.977Z",
    "summary": {
-    "total": 18,
+    "total": 19,
     "indexed": 0,
     "redirectError": 10,
     "unknown": 3,
-    "discovered": 5,
+    "discovered": 6,
     "crawledNotIndexed": 0,
     "other": 0,
     "error": 0
@@ -836,20 +843,27 @@
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
      "checkedAt": "2026-11-29T23:02:33.896Z"
+    },
+    "https://jobscurator.blogspot.com/2026/11/4-12711.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "Discovered - currently not indexed",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-11-30T02:56:40.134Z"
     }
    },
    "sitemapSubmittedAt": "2026-11-29T16:58:26.977Z",
    "summary": {
-    "total": 18,
+    "total": 19,
     "indexed": 0,
     "redirectError": 4,
     "unknown": 7,
-    "discovered": 7,
+    "discovered": 8,
     "crawledNotIndexed": 0,
     "other": 0,
     "error": 0
    }
   }
  },
- "updatedAt": "2026-11-29T23:02:33.896Z"
+ "updatedAt": "2026-11-30T02:56:40.134Z"
 }
