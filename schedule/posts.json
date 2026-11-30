@@ -48963,10 +48963,13 @@
     "scheduledAt": "2026-11-30T07:31:00.000Z",
     "createdAt": "2026-11-14T01:39:19.698Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18108267950374367",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18108267950374367"
+    ]
   },
   {
     "id": "4c6d3ccf-75cc-4a99-87a5-26459b5408e0",
