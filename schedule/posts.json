@@ -50967,12 +50967,15 @@
     "scheduledAt": "2026-11-30T07:59:00.000Z",
     "createdAt": "2026-11-14T02:39:27.946Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18110534656980307",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
     "commentCta": true,
-    "toneFixed": true
+    "toneFixed": true,
+    "chainPublishedIds": [
+      "18110534656980307"
+    ]
   },
   {
     "id": "bb9a41d5-2707-4e24-8522-de8e64a9d002",
