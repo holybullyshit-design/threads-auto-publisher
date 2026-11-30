@@ -46728,10 +46728,13 @@
     "scheduledAt": "2026-11-30T04:40:00.000Z",
     "createdAt": "2026-11-14T00:29:52.843Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17878446114593458",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17878446114593458"
+    ]
   },
   {
     "id": "daa32990-717b-4779-b59b-47ea94abbb90",
