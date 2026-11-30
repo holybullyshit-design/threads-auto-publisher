@@ -50873,11 +50873,14 @@
     "scheduledAt": "2026-11-30T03:30:00.000Z",
     "createdAt": "2026-11-14T02:37:35.765Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17901935034394781",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "toneFixed": true
+    "toneFixed": true,
+    "chainPublishedIds": [
+      "17901935034394781"
+    ]
   },
   {
     "id": "4c495f98-8ecc-4b49-9477-88ae3ff60568",
