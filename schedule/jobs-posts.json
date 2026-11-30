@@ -13578,7 +13578,7 @@
   },
   {
     "id": "17be8ca3-21f2-47dd-b49d-1f522ba5fea5",
-    "status": "scheduled",
+    "status": "publishing",
     "createdAt": "2026-11-21T01:09:44.023Z",
     "handle": "high_quality_hire",
     "scheduledAt": "2026-11-30T01:30:00.000Z",
@@ -13634,7 +13634,9 @@
     "imageSha256": "fda725add9f71e6afd4a076295ecda6a853acb648dcd2de7f46440181f30a340",
     "checkedAt": "2026-11-21T01:09:44.023Z",
     "updatedAt": "2026-11-21T01:09:44.023Z",
-    "blogUrl": "https://hirecurator.blogspot.com/2026/11/26-264123-13.html"
+    "blogUrl": "https://hirecurator.blogspot.com/2026/11/26-264123-13.html",
+    "attemptedAt": "2026-11-30T01:31:14.195Z",
+    "error": null
   },
   {
     "id": "234b856e-82a6-4212-8bc2-db9b2242ace7",
