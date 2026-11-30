@@ -12922,7 +12922,7 @@
   },
   {
     "id": "5d54f28f-a984-47a1-b480-e8564d17105f",
-    "status": "reply_pending",
+    "status": "published",
     "createdAt": "2026-11-20T13:58:42.522Z",
     "handle": "jobs_curator",
     "scheduledAt": "2026-11-30T08:30:00.000Z",
@@ -12980,7 +12980,10 @@
     "mainUrl": "https://www.threads.com/@jobs_curator/post/DgW-upmFa8f",
     "mainTimestamp": "2026-11-30T08:30:53+0000",
     "replyId": "18649771018003883",
-    "replySentText": "📌 급여·자격·마감 시각 원문 정리 전체 보기\nhttps://hirecurator.blogspot.com/2026/11/1-268126-18.html"
+    "replySentText": "📌 급여·자격·마감 시각 원문 정리 전체 보기\nhttps://hirecurator.blogspot.com/2026/11/1-268126-18.html",
+    "replyUrl": "https://www.threads.com/@jobs_curator/post/DgW-weqFZ-O",
+    "replyTimestamp": "2026-11-30T08:31:03+0000",
+    "publishedAt": "2026-11-30T08:31:11.277Z"
   },
   {
     "id": "ed56e44e-c3bf-4952-9297-a41bacd354e7",
