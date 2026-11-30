@@ -46760,10 +46760,13 @@
     "scheduledAt": "2026-11-30T07:01:00.000Z",
     "createdAt": "2026-11-14T00:30:45.224Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18112275092242019",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18112275092242019"
+    ]
   },
   {
     "id": "9c68c21a-cb59-4768-a8a0-eef48d93f4b2",
