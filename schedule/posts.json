@@ -57055,11 +57055,14 @@
     "scheduledAt": "2026-12-01T09:53:00.000Z",
     "createdAt": "2026-11-30T06:54:10.063Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18136384660849760",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18136384660849760"
+    ]
   },
   {
     "id": "5d243301-f929-40ef-8afb-ec998d722bde",
