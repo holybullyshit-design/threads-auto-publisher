@@ -54050,11 +54050,14 @@
     "scheduledAt": "2026-12-01T09:01:00.000Z",
     "createdAt": "2026-11-30T04:20:58.136Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18101350925390778",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18101350925390778"
+    ]
   },
   {
     "id": "f8c7dced-dbcc-43be-9879-3a4ade7b19ca",
