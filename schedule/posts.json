@@ -57099,10 +57099,13 @@
     "scheduledAt": "2026-12-01T23:29:00.000Z",
     "createdAt": "2026-11-30T06:55:05.051Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18005844630045708",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18005844630045708"
+    ]
   },
   {
     "id": "d075c666-ca87-4183-a4a5-7003d2345f45",
