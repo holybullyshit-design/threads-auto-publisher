@@ -54075,10 +54075,13 @@
     "scheduledAt": "2026-12-01T22:49:00.000Z",
     "createdAt": "2026-11-30T04:21:59.175Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18455131786131914",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18455131786131914"
+    ]
   },
   {
     "id": "9aab5e70-366e-49b3-a1ec-abb952d8e0b0",
