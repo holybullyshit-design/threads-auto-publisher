@@ -553,7 +553,7 @@
      "coverage": "Discovered - currently not indexed",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-01T23:02:20.770Z"
+     "checkedAt": "2026-12-02T21:46:54.505Z"
     },
     "https://hirecurator.blogspot.com/2026/12/7658-4420-2025.html": {
      "verdict": "NEUTRAL",
@@ -879,5 +879,5 @@
    }
   }
  },
- "updatedAt": "2026-12-02T18:15:01.525Z"
+ "updatedAt": "2026-12-02T21:46:54.505Z"
 }
