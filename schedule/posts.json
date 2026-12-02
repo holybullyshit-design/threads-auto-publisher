@@ -54173,10 +54173,13 @@
     "scheduledAt": "2026-12-02T06:29:00.000Z",
     "createdAt": "2026-11-30T04:24:58.087Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18018972362986466",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18018972362986466"
+    ]
   },
   {
     "id": "d80dc1e6-3f83-4b5b-a6c8-d3fe60ff041a",
