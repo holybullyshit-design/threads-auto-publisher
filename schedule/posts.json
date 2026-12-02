@@ -54142,10 +54142,13 @@
     "scheduledAt": "2026-12-02T03:29:00.000Z",
     "createdAt": "2026-11-30T04:23:59.098Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18082990973391479",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18082990973391479"
+    ]
   },
   {
     "id": "8abc1b2e-dbef-4c5b-b6dd-db84a028c8f7",
