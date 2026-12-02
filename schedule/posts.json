@@ -51203,10 +51203,13 @@
     "scheduledAt": "2026-12-02T04:46:00.000Z",
     "createdAt": "2026-11-30T02:21:40.593Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17900149737436917",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17900149737436917"
+    ]
   },
   {
     "id": "2cf2bc57-f321-4e52-901b-b58226bbe873",
