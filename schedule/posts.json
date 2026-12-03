@@ -57276,11 +57276,14 @@
     "scheduledAt": "2026-12-03T08:17:00.000Z",
     "createdAt": "2026-11-30T06:58:54.812Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18020650160803500",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18020650160803500"
+    ]
   },
   {
     "id": "1aec7d4a-010b-4e2c-9227-becaddc78a84",
