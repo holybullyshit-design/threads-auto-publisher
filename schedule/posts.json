@@ -54387,10 +54387,13 @@
     "scheduledAt": "2026-12-03T22:12:00.000Z",
     "createdAt": "2026-11-30T04:30:58.254Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18058880303608860",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18058880303608860"
+    ]
   },
   {
     "id": "4de31cc0-f137-4a2a-853e-e5d58d2c7d88",
