@@ -54268,10 +54268,13 @@
     "scheduledAt": "2026-12-03T01:55:00.000Z",
     "createdAt": "2026-11-30T04:27:38.012Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18214261282364440",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18214261282364440"
+    ]
   },
   {
     "id": "e464ff68-b01f-4ea7-bfeb-39f2baf9e9ec",
