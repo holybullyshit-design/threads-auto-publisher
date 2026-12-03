@@ -54359,11 +54359,14 @@
     "scheduledAt": "2026-12-03T10:45:00.000Z",
     "createdAt": "2026-11-30T04:29:55.835Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18099364367149045",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18099364367149045"
+    ]
   },
   {
     "id": "14eb05ad-9d0e-4d35-814b-b8fb95c0a09d",
