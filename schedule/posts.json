@@ -54302,10 +54302,13 @@
     "scheduledAt": "2026-12-03T04:55:00.000Z",
     "createdAt": "2026-11-30T04:28:26.589Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18479297539190224",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18479297539190224"
+    ]
   },
   {
     "id": "10ddf635-6a1a-41e8-920e-5e0ded5e6027",
