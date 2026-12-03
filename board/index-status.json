@@ -205,34 +205,6 @@
      "lastCrawl": "2026-11-17T11:39:59Z",
      "checkedAt": "2026-12-02T18:15:01.525Z"
     },
-    "https://hirecurator.blogspot.com/2026/11/4-3384.html": {
-     "verdict": "NEUTRAL",
-     "coverage": "Redirect error",
-     "fetch": "REDIRECT_ERROR",
-     "lastCrawl": "2026-11-09T14:17:02Z",
-     "checkedAt": "2026-12-02T18:15:01.525Z"
-    },
-    "https://hirecurator.blogspot.com/2026/11/59-11-16.html": {
-     "verdict": "NEUTRAL",
-     "coverage": "Crawled - currently not indexed",
-     "fetch": "SUCCESSFUL",
-     "lastCrawl": "2026-11-24T04:00:01Z",
-     "checkedAt": "2026-12-02T18:15:01.525Z"
-    },
-    "https://hirecurator.blogspot.com/2026/11/13-224-11-17.html": {
-     "verdict": "NEUTRAL",
-     "coverage": "Redirect error",
-     "fetch": "REDIRECT_ERROR",
-     "lastCrawl": "2026-11-09T14:19:04Z",
-     "checkedAt": "2026-12-02T18:15:01.525Z"
-    },
-    "https://hirecurator.blogspot.com/2026/11/122-11-225ai.html": {
-     "verdict": "NEUTRAL",
-     "coverage": "Discovered - currently not indexed",
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "lastCrawl": "",
-     "checkedAt": "2026-12-02T18:15:01.525Z"
-    },
     "https://hirecurator.blogspot.com/2026/11/91124-18.html": {
      "verdict": "NEUTRAL",
      "coverage": "Crawled - currently not indexed",
@@ -476,7 +448,7 @@
      "coverage": "Redirect error",
      "fetch": "REDIRECT_ERROR",
      "lastCrawl": "2026-11-30T00:52:05Z",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/11/34-6-224127-14.html": {
      "verdict": "NEUTRAL",
@@ -497,7 +469,7 @@
      "coverage": "Redirect error",
      "fetch": "REDIRECT_ERROR",
      "lastCrawl": "2026-11-30T00:48:01Z",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/11/33-1214-18.html": {
      "verdict": "NEUTRAL",
@@ -508,17 +480,17 @@
     },
     "https://hirecurator.blogspot.com/2026/11/8242-4324-2025.html": {
      "verdict": "NEUTRAL",
-     "coverage": "Discovered - currently not indexed",
+     "coverage": "URL is unknown to Google",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/11/1-268126-18.html": {
      "verdict": "NEUTRAL",
      "coverage": "Discovered - currently not indexed",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/12/11001211-17.html": {
      "verdict": "NEUTRAL",
@@ -529,17 +501,17 @@
     },
     "https://hirecurator.blogspot.com/2026/12/13127-9.html": {
      "verdict": "NEUTRAL",
-     "coverage": "Discovered - currently not indexed",
+     "coverage": "URL is unknown to Google",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/12/8298-4458-2025.html": {
      "verdict": "NEUTRAL",
      "coverage": "Discovered - currently not indexed",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/12/8-128-1730.html": {
      "verdict": "NEUTRAL",
@@ -553,14 +525,14 @@
      "coverage": "Discovered - currently not indexed",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T05:50:11.936Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/12/65-11127-17.html": {
      "verdict": "NEUTRAL",
      "coverage": "URL is unknown to Google",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-02T08:02:40.780Z"
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     },
     "https://hirecurator.blogspot.com/2026/12/2-1128-18.html": {
      "verdict": "NEUTRAL",
@@ -568,16 +540,30 @@
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
      "checkedAt": "2026-12-02T23:02:12.531Z"
+    },
+    "https://hirecurator.blogspot.com/2026/12/10-38071210-10.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "Discovered - currently not indexed",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-12-03T08:02:06.652Z"
+    },
+    "https://hirecurator.blogspot.com/2026/12/7032-4089-2025.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "URL is unknown to Google",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-12-03T08:02:06.652Z"
     }
    },
    "sitemapSubmittedAt": "2026-12-02T18:15:01.525Z",
    "summary": {
-    "total": 81,
+    "total": 79,
     "indexed": 0,
-    "redirectError": 48,
-    "unknown": 5,
-    "discovered": 19,
-    "crawledNotIndexed": 9,
+    "redirectError": 46,
+    "unknown": 8,
+    "discovered": 17,
+    "crawledNotIndexed": 8,
     "other": 0,
     "error": 0
    }
@@ -879,5 +865,5 @@
    }
   }
  },
- "updatedAt": "2026-12-02T23:02:12.531Z"
+ "updatedAt": "2026-12-03T08:02:06.652Z"
 }
