@@ -51350,10 +51350,13 @@
     "scheduledAt": "2026-12-03T23:29:00.000Z",
     "createdAt": "2026-11-30T02:27:12.570Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18079061615767823",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18079061615767823"
+    ]
   },
   {
     "id": "c32ddc24-1971-4a9a-a9f6-eb3d7f043406",
