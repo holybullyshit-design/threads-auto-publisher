@@ -57434,10 +57434,13 @@
     "scheduledAt": "2026-12-04T23:41:00.000Z",
     "createdAt": "2026-11-30T07:01:36.529Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18162981031508371",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18162981031508371"
+    ]
   },
   {
     "id": "b6aa080f-8557-4bed-bccd-ce05a0e45956",
