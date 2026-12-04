@@ -51375,10 +51375,13 @@
     "scheduledAt": "2026-12-04T01:54:00.000Z",
     "createdAt": "2026-11-30T02:27:43.595Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18116795873131413",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18116795873131413"
+    ]
   },
   {
     "id": "c013e6a3-524a-49f3-b737-98825b8422ea",
