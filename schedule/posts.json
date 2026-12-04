@@ -54484,10 +54484,13 @@
     "scheduledAt": "2026-12-04T05:32:00.000Z",
     "createdAt": "2026-11-30T04:33:05.942Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18121903478006756",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18121903478006756"
+    ]
   },
   {
     "id": "7bcc6249-6756-403f-bad1-f514182aca6d",
