@@ -54449,10 +54449,13 @@
     "scheduledAt": "2026-12-04T03:02:00.000Z",
     "createdAt": "2026-11-30T04:32:08.125Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18106615529417146",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18106615529417146"
+    ]
   },
   {
     "id": "3c54caaf-1654-49a2-a22a-defd96704ad5",
