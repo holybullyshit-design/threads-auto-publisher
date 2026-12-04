@@ -54517,11 +54517,14 @@
     "scheduledAt": "2026-12-04T07:35:00.000Z",
     "createdAt": "2026-11-30T04:34:08.298Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18184614811436465",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18184614811436465"
+    ]
   },
   {
     "id": "be9922d7-6f6b-4b63-84d1-3cf3bc4eafa5",
