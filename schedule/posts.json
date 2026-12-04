@@ -57394,11 +57394,14 @@
     "scheduledAt": "2026-12-04T08:20:00.000Z",
     "createdAt": "2026-11-30T07:00:27.316Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17992470222084805",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17992470222084805"
+    ]
   },
   {
     "id": "e002db85-1587-4494-9bc6-1eca20a8c66c",
