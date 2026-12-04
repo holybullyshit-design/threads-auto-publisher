@@ -54546,10 +54546,13 @@
     "scheduledAt": "2026-12-04T22:13:00.000Z",
     "createdAt": "2026-11-30T04:35:57.158Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18133835221745539",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18133835221745539"
+    ]
   },
   {
     "id": "b734ca71-1dbb-49b9-b44f-902a26dcfc79",
