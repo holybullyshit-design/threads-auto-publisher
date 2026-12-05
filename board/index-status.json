@@ -177,13 +177,6 @@
      "lastCrawl": "",
      "checkedAt": "2026-12-04T21:46:39.133Z"
     },
-    "https://hirecurator.blogspot.com/2026/11/2-2662.html": {
-     "verdict": "NEUTRAL",
-     "coverage": "Discovered - currently not indexed",
-     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-     "lastCrawl": "",
-     "checkedAt": "2026-12-04T21:46:39.133Z"
-    },
     "https://hirecurator.blogspot.com/2026/11/91124-18.html": {
      "verdict": "NEUTRAL",
      "coverage": "Crawled - currently not indexed",
@@ -547,6 +540,13 @@
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
      "checkedAt": "2026-12-04T23:02:28.769Z"
+    },
+    "https://hirecurator.blogspot.com/2026/12/9173-4723-2025.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "Discovered - currently not indexed",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-12-05T03:02:23.869Z"
     }
    },
    "sitemapSubmittedAt": "2026-12-04T21:46:39.133Z",
@@ -858,5 +858,5 @@
    }
   }
  },
- "updatedAt": "2026-12-04T23:02:28.769Z"
+ "updatedAt": "2026-12-05T03:02:23.869Z"
 }
