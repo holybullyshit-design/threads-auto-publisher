@@ -54609,10 +54609,13 @@
     "scheduledAt": "2026-12-05T03:38:00.000Z",
     "createdAt": "2026-11-30T04:37:54.753Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17956002390050085",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17956002390050085"
+    ]
   },
   {
     "id": "9d1f33d4-d6e2-4ba4-ad1e-d51ac97ab54f",
