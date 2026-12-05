@@ -54677,11 +54677,14 @@
     "scheduledAt": "2026-12-05T08:31:00.000Z",
     "createdAt": "2026-11-30T04:39:42.076Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18378796705241540",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18378796705241540"
+    ]
   },
   {
     "id": "62565cf0-b155-4b18-b80d-fb6f0abd5d6f",
