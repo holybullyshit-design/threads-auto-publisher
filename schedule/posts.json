@@ -57549,10 +57549,13 @@
     "scheduledAt": "2026-12-05T23:24:00.000Z",
     "createdAt": "2026-11-30T07:04:08.360Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18020542667989374",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18020542667989374"
+    ]
   },
   {
     "id": "b146cfa2-dc22-4379-a92f-aecdc420302a",
