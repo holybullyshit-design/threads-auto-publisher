@@ -51547,10 +51547,13 @@
     "scheduledAt": "2026-12-05T23:14:00.000Z",
     "createdAt": "2026-11-30T02:33:30.620Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18123988049321941",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18123988049321941"
+    ]
   },
   {
     "id": "cd4093be-000a-4700-86fc-84215b097464",
