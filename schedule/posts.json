@@ -54830,11 +54830,14 @@
     "scheduledAt": "2026-12-06T08:29:00.000Z",
     "createdAt": "2026-11-30T04:43:41.124Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17914184655568567",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17914184655568567"
+    ]
   },
   {
     "id": "231952fd-a009-4647-983d-e3cc441e875f",
