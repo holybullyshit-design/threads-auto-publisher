@@ -54802,10 +54802,13 @@
     "scheduledAt": "2026-12-06T06:03:00.000Z",
     "createdAt": "2026-11-30T04:42:58.052Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18089818790330650",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18089818790330650"
+    ]
   },
   {
     "id": "90939524-5f35-4b4e-9aad-02237af6c766",
