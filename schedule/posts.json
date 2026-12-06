@@ -54741,10 +54741,13 @@
     "scheduledAt": "2026-12-06T01:13:00.000Z",
     "createdAt": "2026-11-30T04:41:28.779Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18046117079836453",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18046117079836453"
+    ]
   },
   {
     "id": "afd2094f-7c04-47c4-9988-605879e03655",
