@@ -54854,10 +54854,13 @@
     "scheduledAt": "2026-12-06T22:35:00.000Z",
     "createdAt": "2026-11-30T04:44:32.132Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18429296341159752",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18429296341159752"
+    ]
   },
   {
     "id": "00f19ade-a8fa-4dbe-af5a-71ac8891fd78",
