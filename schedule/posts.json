@@ -57646,10 +57646,13 @@
     "scheduledAt": "2026-12-06T22:06:00.000Z",
     "createdAt": "2026-11-30T07:05:51.828Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18181992430378023",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18181992430378023"
+    ]
   },
   {
     "id": "846ab379-a1ea-4833-98fd-a248bb707628",
