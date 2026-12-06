@@ -57616,12 +57616,15 @@
     "scheduledAt": "2026-12-06T08:44:00.000Z",
     "createdAt": "2026-11-30T07:04:51.102Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17959856055324862",
     "error": "GitHub에서 큰 예약 목록 파일을 못 읽었습니다 (blob API HTTP 502).",
     "viralEngine": true,
     "hitFormula": true,
     "commentCta": true,
-    "retryCount": 1
+    "retryCount": 1,
+    "chainPublishedIds": [
+      "17959856055324862"
+    ]
   },
   {
     "id": "6a29ea11-e6e9-46b7-b032-c02d5eb42947",
