@@ -51704,10 +51704,13 @@
     "scheduledAt": "2026-12-07T04:24:00.000Z",
     "createdAt": "2026-11-30T02:38:41.608Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18111782609259439",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18111782609259439"
+    ]
   },
   {
     "id": "56318059-fd27-4301-8d00-24d3d97fcfe4",
