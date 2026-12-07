@@ -51756,10 +51756,13 @@
     "scheduledAt": "2026-12-07T22:46:00.000Z",
     "createdAt": "2026-11-30T02:40:23.533Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18120595415602483",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18120595415602483"
+    ]
   },
   {
     "id": "3a9f8834-a287-434d-8640-f9f6f189fdd9",
