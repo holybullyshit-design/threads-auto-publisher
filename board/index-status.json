@@ -546,7 +546,7 @@
      "coverage": "Discovered - currently not indexed",
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
-     "checkedAt": "2026-12-06T03:57:32.362Z"
+     "checkedAt": "2026-12-07T02:51:28.360Z"
     }
    },
    "sitemapSubmittedAt": "2026-12-06T21:46:56.955Z",
@@ -858,5 +858,5 @@
    }
   }
  },
- "updatedAt": "2026-12-06T23:02:14.654Z"
+ "updatedAt": "2026-12-07T02:51:28.360Z"
 }
