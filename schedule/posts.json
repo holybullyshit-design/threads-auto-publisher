@@ -54965,10 +54965,13 @@
     "scheduledAt": "2026-12-07T06:27:00.000Z",
     "createdAt": "2026-11-30T04:46:43.892Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18039674093913451",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18039674093913451"
+    ]
   },
   {
     "id": "73b969dd-794e-4985-902a-696096c76893",
