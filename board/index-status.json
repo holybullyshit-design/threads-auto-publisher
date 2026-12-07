@@ -547,15 +547,22 @@
      "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
      "lastCrawl": "",
      "checkedAt": "2026-12-07T02:51:28.360Z"
+    },
+    "https://hirecurator.blogspot.com/2026/12/6066-4353-2025.html": {
+     "verdict": "NEUTRAL",
+     "coverage": "Discovered - currently not indexed",
+     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+     "lastCrawl": "",
+     "checkedAt": "2026-12-07T04:17:51.284Z"
     }
    },
    "sitemapSubmittedAt": "2026-12-06T21:46:56.955Z",
    "summary": {
-    "total": 78,
+    "total": 79,
     "indexed": 0,
     "redirectError": 43,
     "unknown": 12,
-    "discovered": 15,
+    "discovered": 16,
     "crawledNotIndexed": 8,
     "other": 0,
     "error": 0
@@ -858,5 +865,5 @@
    }
   }
  },
- "updatedAt": "2026-12-07T02:51:28.360Z"
+ "updatedAt": "2026-12-07T04:17:51.284Z"
 }
