@@ -54886,10 +54886,13 @@
     "scheduledAt": "2026-12-07T01:32:00.000Z",
     "createdAt": "2026-11-30T04:44:52.463Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18406587310201098",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18406587310201098"
+    ]
   },
   {
     "id": "80a98877-5e63-4dc2-9536-7d7067890619",
