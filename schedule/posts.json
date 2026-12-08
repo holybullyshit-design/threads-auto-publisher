@@ -57837,11 +57837,14 @@
     "scheduledAt": "2026-12-08T08:53:00.000Z",
     "createdAt": "2026-11-30T07:08:47.236Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18051639641829824",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18051639641829824"
+    ]
   },
   {
     "id": "45ad7158-d287-4bfd-ba39-510e1d960e38",
