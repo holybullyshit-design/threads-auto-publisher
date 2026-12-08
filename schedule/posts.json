@@ -51831,10 +51831,13 @@
     "scheduledAt": "2026-12-08T05:59:00.000Z",
     "createdAt": "2026-11-30T02:43:43.043Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18200902048404223",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18200902048404223"
+    ]
   },
   {
     "id": "5e1987bf-1a42-4eed-b072-fe1f15d03480",
