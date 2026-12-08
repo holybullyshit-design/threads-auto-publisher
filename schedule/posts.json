@@ -55147,11 +55147,14 @@
     "scheduledAt": "2026-12-08T10:44:00.000Z",
     "createdAt": "2026-11-30T04:51:41.327Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18128754329516749",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18128754329516749"
+    ]
   },
   {
     "id": "5ba86759-c5d2-4321-9cc5-b70d80bdd9ce",
