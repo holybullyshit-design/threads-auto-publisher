@@ -55119,10 +55119,13 @@
     "scheduledAt": "2026-12-08T08:01:00.000Z",
     "createdAt": "2026-11-30T04:51:06.342Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18127366082474332",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18127366082474332"
+    ]
   },
   {
     "id": "f65b2265-5e14-4fda-afb4-5a49fcf6679a",
