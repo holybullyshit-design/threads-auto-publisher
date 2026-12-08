@@ -55023,10 +55023,13 @@
     "scheduledAt": "2026-12-07T23:59:00.000Z",
     "createdAt": "2026-11-30T04:48:23.323Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18085228280371841",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18085228280371841"
+    ]
   },
   {
     "id": "1ed401e7-01a2-4687-924e-db3cea3eb193",
