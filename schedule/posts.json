@@ -51779,10 +51779,13 @@
     "scheduledAt": "2026-12-08T01:21:00.000Z",
     "createdAt": "2026-11-30T02:41:44.156Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18382147489242017",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18382147489242017"
+    ]
   },
   {
     "id": "0d20c59a-f99d-4671-a24a-505deaa4f94f",
