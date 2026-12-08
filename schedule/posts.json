@@ -55179,10 +55179,13 @@
     "scheduledAt": "2026-12-08T23:06:00.000Z",
     "createdAt": "2026-11-30T04:52:31.564Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18109008137331558",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18109008137331558"
+    ]
   },
   {
     "id": "37494377-4920-4630-9811-cece9a79b0a2",
