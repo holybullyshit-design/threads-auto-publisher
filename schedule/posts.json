@@ -57877,10 +57877,13 @@
     "scheduledAt": "2026-12-08T22:19:00.000Z",
     "createdAt": "2026-11-30T07:09:55.243Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18196919971397214",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18196919971397214"
+    ]
   },
   {
     "id": "c9843bb9-1c16-4d83-b897-bf95ff860ba2",
