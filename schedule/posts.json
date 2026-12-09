@@ -51955,10 +51955,13 @@
     "scheduledAt": "2026-12-09T23:32:00.000Z",
     "createdAt": "2026-11-30T02:47:29.408Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17895585591458881",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17895585591458881"
+    ]
   },
   {
     "id": "c365516c-b942-4109-aae7-1b1231d6068e",
