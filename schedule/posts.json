@@ -57984,10 +57984,13 @@
     "scheduledAt": "2026-12-09T22:27:00.000Z",
     "createdAt": "2026-11-30T07:11:23.296Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17966005766997518",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17966005766997518"
+    ]
   },
   {
     "id": "ae60f152-29a1-4430-901e-0fe361375004",
