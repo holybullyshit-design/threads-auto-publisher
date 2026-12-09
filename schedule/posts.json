@@ -55305,11 +55305,14 @@
     "scheduledAt": "2026-12-09T09:33:00.000Z",
     "createdAt": "2026-11-30T04:56:00.524Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18137288917703806",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18137288917703806"
+    ]
   },
   {
     "id": "bd66138a-1021-495f-8741-226cee33c095",
