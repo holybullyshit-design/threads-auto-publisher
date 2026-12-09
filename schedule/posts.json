@@ -55212,10 +55212,13 @@
     "scheduledAt": "2026-12-09T01:17:00.000Z",
     "createdAt": "2026-11-30T04:53:27.748Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18098861999170121",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18098861999170121"
+    ]
   },
   {
     "id": "fee307b8-4552-46da-bef6-b0456b30201e",
