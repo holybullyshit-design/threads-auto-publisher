@@ -57958,11 +57958,14 @@
     "scheduledAt": "2026-12-09T09:38:00.000Z",
     "createdAt": "2026-11-30T07:10:37.069Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17887764135526339",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17887764135526339"
+    ]
   },
   {
     "id": "6a1f1e54-d105-458a-9c8a-547ab5d72b65",
