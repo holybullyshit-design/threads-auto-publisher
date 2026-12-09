@@ -51880,10 +51880,13 @@
     "scheduledAt": "2026-12-09T00:30:00.000Z",
     "createdAt": "2026-11-30T02:45:17.820Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18035385923860273",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18035385923860273"
+    ]
   },
   {
     "id": "527e1792-d48a-42eb-8824-ec2d31dce335",
