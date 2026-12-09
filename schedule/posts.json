@@ -55279,10 +55279,13 @@
     "scheduledAt": "2026-12-09T06:37:00.000Z",
     "createdAt": "2026-11-30T04:55:24.248Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18151151995592897",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18151151995592897"
+    ]
   },
   {
     "id": "e42bb7c7-3141-4837-8505-efe51a69340c",
