@@ -55334,10 +55334,13 @@
     "scheduledAt": "2026-12-09T22:59:00.000Z",
     "createdAt": "2026-11-30T04:56:46.212Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18097056023202033",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18097056023202033"
+    ]
   },
   {
     "id": "a415eb03-56cc-43a9-a017-3adad6d1e832",
