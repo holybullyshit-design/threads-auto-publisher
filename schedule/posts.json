@@ -58068,11 +58068,14 @@
     "scheduledAt": "2026-12-10T09:09:00.000Z",
     "createdAt": "2026-11-30T07:12:13.226Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17919653022507324",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17919653022507324"
+    ]
   },
   {
     "id": "c2e3e198-ebc7-446f-8c43-73b09552e0dd",
