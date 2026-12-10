@@ -58102,10 +58102,13 @@
     "scheduledAt": "2026-12-10T22:12:00.000Z",
     "createdAt": "2026-11-30T07:12:33.864Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17962171767289467",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17962171767289467"
+    ]
   },
   {
     "id": "f1445727-b8fb-41d9-8f26-96be546f638e",
