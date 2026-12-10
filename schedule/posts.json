@@ -55495,10 +55495,13 @@
     "scheduledAt": "2026-12-10T23:24:00.000Z",
     "createdAt": "2026-11-30T05:00:17.141Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18359652997268701",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18359652997268701"
+    ]
   },
   {
     "id": "98207510-1663-454b-a504-5cdfd23c67aa",
