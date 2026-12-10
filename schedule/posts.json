@@ -55367,10 +55367,13 @@
     "scheduledAt": "2026-12-10T01:06:00.000Z",
     "createdAt": "2026-11-30T04:57:32.191Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17961460404322439",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17961460404322439"
+    ]
   },
   {
     "id": "6f2a43a7-7f1d-49c5-ae9e-ccd1fbbe6972",
