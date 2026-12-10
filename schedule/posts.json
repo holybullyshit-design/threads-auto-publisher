@@ -55403,10 +55403,13 @@
     "scheduledAt": "2026-12-10T03:25:00.000Z",
     "createdAt": "2026-11-30T04:58:20.021Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18089716067328209",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18089716067328209"
+    ]
   },
   {
     "id": "83a58f8d-535e-438a-8991-122913625937",
