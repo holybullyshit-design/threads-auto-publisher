@@ -52083,10 +52083,13 @@
     "scheduledAt": "2026-12-11T00:58:00.000Z",
     "createdAt": "2026-11-30T02:52:09.773Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18125744218993152",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18125744218993152"
+    ]
   },
   {
     "id": "3a752216-b8f5-4205-9b86-9c7a7cbc1f16",
