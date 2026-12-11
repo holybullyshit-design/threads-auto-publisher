@@ -52106,10 +52106,13 @@
     "scheduledAt": "2026-12-11T03:15:00.000Z",
     "createdAt": "2026-11-30T02:52:59.692Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17915102742307954",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17915102742307954"
+    ]
   },
   {
     "id": "a624749d-0ef6-4550-bee8-e0037241a8bc",
