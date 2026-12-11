@@ -58166,11 +58166,14 @@
     "scheduledAt": "2026-12-11T08:36:00.000Z",
     "createdAt": "2026-11-30T07:13:20.688Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18139367915506488",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18139367915506488"
+    ]
   },
   {
     "id": "7f2fc7bf-70f4-41e9-97bc-953ebbae3a9b",
