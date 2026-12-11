@@ -55525,10 +55525,13 @@
     "scheduledAt": "2026-12-11T02:16:00.000Z",
     "createdAt": "2026-11-30T05:01:02.258Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18149078485597566",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18149078485597566"
+    ]
   },
   {
     "id": "b1ff1c7f-d199-43f0-8857-1ff7ad527f84",
