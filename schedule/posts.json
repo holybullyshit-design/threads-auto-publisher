@@ -55586,10 +55586,13 @@
     "scheduledAt": "2026-12-11T06:32:00.000Z",
     "createdAt": "2026-11-30T05:02:38.108Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18358970374271667",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18358970374271667"
+    ]
   },
   {
     "id": "fb125873-137b-4cae-8f87-2d8af41ce381",
