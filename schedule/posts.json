@@ -55643,10 +55643,13 @@
     "scheduledAt": "2026-12-11T23:56:00.000Z",
     "createdAt": "2026-11-30T05:04:00.916Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18130326386315317",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18130326386315317"
+    ]
   },
   {
     "id": "5b69bef9-efc4-4b33-b1fc-99f52755a0c2",
