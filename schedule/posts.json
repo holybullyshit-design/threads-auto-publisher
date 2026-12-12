@@ -58281,11 +58281,14 @@
     "scheduledAt": "2026-12-12T09:36:00.000Z",
     "createdAt": "2026-11-30T07:15:01.007Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18000832524028818",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18000832524028818"
+    ]
   },
   {
     "id": "7944e132-c683-4134-9a41-5a688062ad53",
