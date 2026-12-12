@@ -55679,10 +55679,13 @@
     "scheduledAt": "2026-12-12T02:16:00.000Z",
     "createdAt": "2026-11-30T05:04:49.951Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17947022214096092",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17947022214096092"
+    ]
   },
   {
     "id": "d79ded37-51e3-464a-94bb-d12954012071",
