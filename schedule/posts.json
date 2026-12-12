@@ -55768,11 +55768,14 @@
     "scheduledAt": "2026-12-12T09:32:00.000Z",
     "createdAt": "2026-11-30T05:06:57.602Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18084567455380855",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18084567455380855"
+    ]
   },
   {
     "id": "8cd13ae8-873f-4801-80c1-5a24d05d9ef3",
