@@ -58306,10 +58306,13 @@
     "scheduledAt": "2026-12-12T22:10:00.000Z",
     "createdAt": "2026-11-30T07:17:33.595Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18647799946043750",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18647799946043750"
+    ]
   },
   {
     "id": "8d6c4cdc-9c3e-411c-bc39-8f43fbf9bd5b",
