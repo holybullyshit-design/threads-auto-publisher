@@ -55737,10 +55737,13 @@
     "scheduledAt": "2026-12-12T06:45:00.000Z",
     "createdAt": "2026-11-30T05:06:32.910Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17923135008524429",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17923135008524429"
+    ]
   },
   {
     "id": "f88b7bc5-6a83-4701-91e2-950733b248c2",
