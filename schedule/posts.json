@@ -52265,10 +52265,13 @@
     "scheduledAt": "2026-12-12T23:20:00.000Z",
     "createdAt": "2026-11-30T02:57:58.599Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18013952087776425",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18013952087776425"
+    ]
   },
   {
     "id": "f1223dee-337e-4419-8d90-4c9ba9e6a2ab",
