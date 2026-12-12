@@ -55706,10 +55706,13 @@
     "scheduledAt": "2026-12-12T04:19:00.000Z",
     "createdAt": "2026-11-30T05:05:41.592Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18128515669699628",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18128515669699628"
+    ]
   },
   {
     "id": "5fa78c2c-c022-4105-aaee-36e14c8d6e58",
