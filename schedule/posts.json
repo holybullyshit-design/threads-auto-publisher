@@ -55895,10 +55895,13 @@
     "scheduledAt": "2026-12-13T06:41:00.000Z",
     "createdAt": "2026-11-30T05:09:16.065Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18001000392111701",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18001000392111701"
+    ]
   },
   {
     "id": "91c24fc8-6d77-4004-bc47-3db8772aa16f",
