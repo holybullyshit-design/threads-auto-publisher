@@ -55831,10 +55831,13 @@
     "scheduledAt": "2026-12-13T01:31:00.000Z",
     "createdAt": "2026-11-30T05:08:13.327Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18029588909921519",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18029588909921519"
+    ]
   },
   {
     "id": "8f2b4a6d-800d-4019-8f3c-45fcfacf19bf",
