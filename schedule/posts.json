@@ -55928,11 +55928,14 @@
     "scheduledAt": "2026-12-13T09:28:00.000Z",
     "createdAt": "2026-11-30T05:09:58.777Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18443322058182112",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18443322058182112"
+    ]
   },
   {
     "id": "e476199b-a0b2-46b0-a05c-7900d27280e4",
