@@ -52320,10 +52320,13 @@
     "scheduledAt": "2026-12-13T04:13:00.000Z",
     "createdAt": "2026-11-30T02:59:45.926Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18114304972918756",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18114304972918756"
+    ]
   },
   {
     "id": "380b6120-be38-43be-afc7-6a2df3bd1bf4",
