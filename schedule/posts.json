@@ -55960,10 +55960,13 @@
     "scheduledAt": "2026-12-13T23:55:00.000Z",
     "createdAt": "2026-11-30T05:11:05.195Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18129363841911566",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18129363841911566"
+    ]
   },
   {
     "id": "2506d903-ef19-44d2-97d3-b933e2892a74",
