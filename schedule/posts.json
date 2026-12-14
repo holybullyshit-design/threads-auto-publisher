@@ -52395,10 +52395,13 @@
     "scheduledAt": "2026-12-14T01:48:00.000Z",
     "createdAt": "2026-11-30T03:02:03.409Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18206579257380348",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18206579257380348"
+    ]
   },
   {
     "id": "61894a12-9b23-47db-8693-345d68559377",
