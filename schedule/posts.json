@@ -52443,10 +52443,13 @@
     "scheduledAt": "2026-12-14T06:42:00.000Z",
     "createdAt": "2026-11-30T03:04:15.302Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18130890298916196",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18130890298916196"
+    ]
   },
   {
     "id": "a2837540-dffc-406b-bca3-a9200c0fb081",
