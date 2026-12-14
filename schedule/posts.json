@@ -58485,11 +58485,14 @@
     "scheduledAt": "2026-12-14T09:03:00.000Z",
     "createdAt": "2026-11-30T07:19:56.497Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18094940228254930",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18094940228254930"
+    ]
   },
   {
     "id": "21ddcc5d-6fcf-409f-962f-a777506cc11d",
