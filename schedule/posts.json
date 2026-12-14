@@ -56092,10 +56092,13 @@
     "scheduledAt": "2026-12-14T23:37:00.000Z",
     "createdAt": "2026-11-30T05:15:13.105Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18353923450282536",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18353923450282536"
+    ]
   },
   {
     "id": "57cc5758-5fd6-4e34-b5f2-3ba7ff457971",
