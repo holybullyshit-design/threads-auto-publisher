@@ -52472,10 +52472,13 @@
     "scheduledAt": "2026-12-14T23:57:00.000Z",
     "createdAt": "2026-11-30T03:05:13.008Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18003208116050624",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18003208116050624"
+    ]
   },
   {
     "id": "453e6da6-e650-49ce-ae55-97985af96b7b",
