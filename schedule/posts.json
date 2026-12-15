@@ -58592,11 +58592,14 @@
     "scheduledAt": "2026-12-15T09:08:00.000Z",
     "createdAt": "2026-11-30T07:21:17.297Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18119243951333519",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18119243951333519"
+    ]
   },
   {
     "id": "15a7b347-b019-4694-9ac7-589b8954942b",
