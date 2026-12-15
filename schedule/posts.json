@@ -52550,10 +52550,13 @@
     "scheduledAt": "2026-12-15T07:16:00.000Z",
     "createdAt": "2026-11-30T03:07:45.585Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18161232961515484",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18161232961515484"
+    ]
   },
   {
     "id": "79dde40a-5aec-4222-95c2-d4fd44d82d6f",
