@@ -56218,11 +56218,14 @@
     "scheduledAt": "2026-12-15T09:47:00.000Z",
     "createdAt": "2026-11-30T05:17:37.511Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18000424826841471",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18000424826841471"
+    ]
   },
   {
     "id": "54005dc0-02cf-49bd-82f3-1e33b653ba80",
