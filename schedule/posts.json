@@ -52574,10 +52574,13 @@
     "scheduledAt": "2026-12-15T22:34:00.000Z",
     "createdAt": "2026-11-30T03:08:35.875Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17904413823612912",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17904413823612912"
+    ]
   },
   {
     "id": "8c5c2b7c-04cb-4205-9927-a6c512a32f36",
