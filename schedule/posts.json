@@ -56163,10 +56163,13 @@
     "scheduledAt": "2026-12-15T04:56:00.000Z",
     "createdAt": "2026-11-30T05:16:59.686Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18121675412044270",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18121675412044270"
+    ]
   },
   {
     "id": "892d307b-ad8e-4ec6-ab96-744847605be8",
