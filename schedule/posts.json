@@ -56130,10 +56130,13 @@
     "scheduledAt": "2026-12-15T02:18:00.000Z",
     "createdAt": "2026-11-30T05:16:00.101Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18132868522897235",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18132868522897235"
+    ]
   },
   {
     "id": "60d1e671-6995-4d65-bda9-2259a00ae08a",
