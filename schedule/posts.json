@@ -58713,11 +58713,14 @@
     "scheduledAt": "2026-12-16T08:32:00.000Z",
     "createdAt": "2026-11-30T07:23:06.509Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17979687207190971",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17979687207190971"
+    ]
   },
   {
     "id": "ecdd1801-9141-4602-99a6-570452c5222d",
