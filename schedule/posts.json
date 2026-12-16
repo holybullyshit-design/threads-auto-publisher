@@ -56280,10 +56280,13 @@
     "scheduledAt": "2026-12-16T00:41:00.000Z",
     "createdAt": "2026-11-30T05:19:13.438Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17920767507557028",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17920767507557028"
+    ]
   },
   {
     "id": "2dfb094b-8ebe-48be-9997-8af07c0437c1",
