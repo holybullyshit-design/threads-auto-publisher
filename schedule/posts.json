@@ -56381,11 +56381,14 @@
     "scheduledAt": "2026-12-16T08:36:00.000Z",
     "createdAt": "2026-11-30T05:21:40.518Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18003444633052036",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18003444633052036"
+    ]
   },
   {
     "id": "99ba1842-e25b-44b0-9433-e5e8cb6f6a59",
