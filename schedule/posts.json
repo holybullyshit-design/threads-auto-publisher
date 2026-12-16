@@ -52683,10 +52683,13 @@
     "scheduledAt": "2026-12-16T22:44:00.000Z",
     "createdAt": "2026-11-30T03:13:28.354Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18183996523477631",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18183996523477631"
+    ]
   },
   {
     "id": "e74232fc-8807-4410-a645-c9ab80428f3a",
