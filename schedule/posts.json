@@ -52600,10 +52600,13 @@
     "scheduledAt": "2026-12-16T01:18:00.000Z",
     "createdAt": "2026-11-30T03:09:28.413Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18404368234200257",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18404368234200257"
+    ]
   },
   {
     "id": "2437f5c2-ffd9-4d8c-b6ff-6218b95f1b36",
