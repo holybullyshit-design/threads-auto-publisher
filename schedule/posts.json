@@ -58753,10 +58753,13 @@
     "scheduledAt": "2026-12-16T23:49:00.000Z",
     "createdAt": "2026-11-30T07:23:56.559Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18421679362093010",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18421679362093010"
+    ]
   },
   {
     "id": "c8428236-d94f-485f-aace-6289e8053650",
