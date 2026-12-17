@@ -52736,10 +52736,13 @@
     "scheduledAt": "2026-12-17T03:50:00.000Z",
     "createdAt": "2026-11-30T03:15:17.041Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17892396822485287",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17892396822485287"
+    ]
   },
   {
     "id": "7b9201ec-aa5f-4eef-832a-c24687cf10f1",
