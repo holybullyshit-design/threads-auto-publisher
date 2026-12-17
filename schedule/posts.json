@@ -58827,11 +58827,14 @@
     "scheduledAt": "2026-12-17T08:17:00.000Z",
     "createdAt": "2026-11-30T07:24:52.233Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18136905658783887",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18136905658783887"
+    ]
   },
   {
     "id": "92ea903a-0c9c-4749-b7b3-b691a13db798",
