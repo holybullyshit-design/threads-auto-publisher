@@ -52790,10 +52790,13 @@
     "scheduledAt": "2026-12-17T22:19:00.000Z",
     "createdAt": "2026-11-30T03:17:05.475Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18042083609894222",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18042083609894222"
+    ]
   },
   {
     "id": "97a1d21f-0371-4d97-a40a-b9f007eee6d0",
