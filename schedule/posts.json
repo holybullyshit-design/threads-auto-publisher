@@ -52762,10 +52762,13 @@
     "scheduledAt": "2026-12-17T06:03:00.000Z",
     "createdAt": "2026-11-30T03:16:07.917Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18129801910698379",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18129801910698379"
+    ]
   },
   {
     "id": "762e5b5a-d0a2-490d-b4a2-623b965b5d5f",
