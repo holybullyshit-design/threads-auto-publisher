@@ -52888,10 +52888,13 @@
     "scheduledAt": "2026-12-18T23:10:00.000Z",
     "createdAt": "2026-11-30T03:20:38.967Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18118435706127609",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18118435706127609"
+    ]
   },
   {
     "id": "3f80ddb4-08fb-449d-bafb-6401d7660f29",
