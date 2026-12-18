@@ -58937,11 +58937,14 @@
     "scheduledAt": "2026-12-18T09:47:00.000Z",
     "createdAt": "2026-11-30T07:26:31.763Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17997567747064166",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17997567747064166"
+    ]
   },
   {
     "id": "3f505eba-1f3b-4716-9e29-7fd3fb4480f4",
