@@ -56729,10 +56729,13 @@
     "scheduledAt": "2026-12-18T22:45:00.000Z",
     "createdAt": "2026-11-30T05:30:32.095Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18018638798763791",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18018638798763791"
+    ]
   },
   {
     "id": "6c461940-556f-44d1-a287-c982644e4a6d",
