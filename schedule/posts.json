@@ -56701,11 +56701,14 @@
     "scheduledAt": "2026-12-18T08:15:00.000Z",
     "createdAt": "2026-11-30T05:30:11.574Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18122307428587241",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18122307428587241"
+    ]
   },
   {
     "id": "b6908101-e29a-406a-a80b-62ba0b13a086",
