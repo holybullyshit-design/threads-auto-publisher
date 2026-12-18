@@ -56644,10 +56644,13 @@
     "scheduledAt": "2026-12-18T03:28:00.000Z",
     "createdAt": "2026-11-30T05:28:58.179Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18123400817049661",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18123400817049661"
+    ]
   },
   {
     "id": "c73dd786-5b86-469b-8ed4-9d71d87ef781",
