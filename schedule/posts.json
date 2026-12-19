@@ -56798,10 +56798,13 @@
     "scheduledAt": "2026-12-19T04:01:00.000Z",
     "createdAt": "2026-11-30T05:32:00.595Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18135988738691260",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18135988738691260"
+    ]
   },
   {
     "id": "97f8826e-fce2-4823-9739-3ef77c7797d5",
