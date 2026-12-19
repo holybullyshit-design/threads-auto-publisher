@@ -56859,11 +56859,14 @@
     "scheduledAt": "2026-12-19T08:47:00.000Z",
     "createdAt": "2026-11-30T05:33:49.807Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18145224136759266",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18145224136759266"
+    ]
   },
   {
     "id": "6f4a89ed-b97b-4320-b3da-ba1444b63f84",
