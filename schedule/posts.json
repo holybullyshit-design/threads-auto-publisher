@@ -56832,10 +56832,13 @@
     "scheduledAt": "2026-12-19T06:07:00.000Z",
     "createdAt": "2026-11-30T05:32:56.418Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18093988346253483",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18093988346253483"
+    ]
   },
   {
     "id": "8b951773-54c1-4e22-a12e-a7259bec0df5",
