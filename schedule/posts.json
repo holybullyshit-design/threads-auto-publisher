@@ -56894,10 +56894,13 @@
     "scheduledAt": "2026-12-19T23:24:00.000Z",
     "createdAt": "2026-11-30T05:34:45.812Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18158025145518278",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18158025145518278"
+    ]
   },
   {
     "id": "5cf996fd-ef0b-4ad6-9224-5759d21e0426",
