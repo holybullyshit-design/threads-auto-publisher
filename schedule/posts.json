@@ -56760,10 +56760,13 @@
     "scheduledAt": "2026-12-19T01:21:00.000Z",
     "createdAt": "2026-11-30T05:31:13.650Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18171622519491109",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18171622519491109"
+    ]
   },
   {
     "id": "4654cafc-8b76-4ec2-b83c-ab3972b3c72f",
