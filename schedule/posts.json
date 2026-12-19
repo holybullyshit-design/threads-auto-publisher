@@ -52967,10 +52967,13 @@
     "scheduledAt": "2026-12-19T06:15:00.000Z",
     "createdAt": "2026-11-30T03:23:01.907Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17982662538157415",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17982662538157415"
+    ]
   },
   {
     "id": "39fa0247-f7b4-45e3-aaf2-2fd4ff88310e",
