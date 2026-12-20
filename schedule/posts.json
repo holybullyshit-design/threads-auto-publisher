@@ -59187,10 +59187,13 @@
     "scheduledAt": "2026-12-20T22:48:00.000Z",
     "createdAt": "2026-11-30T07:31:13.778Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18584992357079865",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18584992357079865"
+    ]
   },
   {
     "id": "d5bb797d-2d3b-4add-95d5-ef57a0a8eb36",
