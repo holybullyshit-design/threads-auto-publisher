@@ -56919,10 +56919,13 @@
     "scheduledAt": "2026-12-20T01:43:00.000Z",
     "createdAt": "2026-11-30T05:35:37.419Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18006747465047384",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18006747465047384"
+    ]
   },
   {
     "id": "89a58924-30aa-4eb7-a00a-fc9f0912eddd",
