@@ -59155,11 +59155,14 @@
     "scheduledAt": "2026-12-20T08:18:00.000Z",
     "createdAt": "2026-11-30T07:30:16.534Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18138267031774469",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18138267031774469"
+    ]
   },
   {
     "id": "33f7c67d-1e75-46f8-be5b-9cb99af01d47",
