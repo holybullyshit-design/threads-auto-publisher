@@ -56980,10 +56980,13 @@
     "scheduledAt": "2026-12-20T06:07:00.000Z",
     "createdAt": "2026-11-30T05:37:27.172Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18131012758906895",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18131012758906895"
+    ]
   },
   {
     "id": "d6b6508d-aba6-4569-adbf-9d35cd5da12c",
