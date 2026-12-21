@@ -57172,11 +57172,14 @@
     "scheduledAt": "2026-12-21T08:14:00.000Z",
     "createdAt": "2026-11-30T05:42:29.501Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18112891355346740",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18112891355346740"
+    ]
   },
   {
     "id": "a54244e5-feed-4255-ac94-f91f00af2f29",
