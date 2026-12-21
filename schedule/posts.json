@@ -59303,10 +59303,13 @@
     "scheduledAt": "2026-12-21T23:25:00.000Z",
     "createdAt": "2026-11-30T07:32:54.563Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18118230776607211",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18118230776607211"
+    ]
   },
   {
     "id": "33a2d199-3d6d-439d-8b30-83b9dc58b225",
