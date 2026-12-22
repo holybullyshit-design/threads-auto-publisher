@@ -53283,10 +53283,13 @@
     "scheduledAt": "2026-12-22T06:14:00.000Z",
     "createdAt": "2026-11-30T03:33:13.320Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18083410124754890",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18083410124754890"
+    ]
   },
   {
     "id": "2f04bee2-2a08-498e-8f2a-9ec33595aa99",
