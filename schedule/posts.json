@@ -53308,10 +53308,13 @@
     "scheduledAt": "2026-12-22T23:17:00.000Z",
     "createdAt": "2026-11-30T03:34:16.861Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18112890890366467",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18112890890366467"
+    ]
   },
   {
     "id": "1234db53-7cac-44d3-8365-31b8c06705e4",
