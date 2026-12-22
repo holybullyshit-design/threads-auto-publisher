@@ -57306,10 +57306,13 @@
     "scheduledAt": "2026-12-22T06:54:00.000Z",
     "createdAt": "2026-11-30T05:45:45.919Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18109226936636025",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18109226936636025"
+    ]
   },
   {
     "id": "ff462e12-aea3-42fd-ad88-eca78a39b522",
