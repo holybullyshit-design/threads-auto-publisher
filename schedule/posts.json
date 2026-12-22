@@ -53256,10 +53256,13 @@
     "scheduledAt": "2026-12-22T03:50:00.000Z",
     "createdAt": "2026-11-30T03:32:23.702Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18098033195497376",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18098033195497376"
+    ]
   },
   {
     "id": "d2ea0bdb-867f-48ee-9451-4888dd53c119",
