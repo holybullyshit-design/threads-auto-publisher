@@ -57331,11 +57331,14 @@
     "scheduledAt": "2026-12-22T09:43:00.000Z",
     "createdAt": "2026-11-30T05:46:33.644Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18124558396766490",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18124558396766490"
+    ]
   },
   {
     "id": "559ca46d-3c4d-4179-99e8-4e688a6e57c5",
