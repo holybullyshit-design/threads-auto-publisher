@@ -57366,10 +57366,13 @@
     "scheduledAt": "2026-12-22T23:34:00.000Z",
     "createdAt": "2026-11-30T05:47:31.613Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18125384587968489",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18125384587968489"
+    ]
   },
   {
     "id": "6985f6f5-366e-4892-8c42-2a7b4ddc64b8",
