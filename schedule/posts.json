@@ -59372,11 +59372,14 @@
     "scheduledAt": "2026-12-22T08:03:00.000Z",
     "createdAt": "2026-11-30T07:33:52.429Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18139119835825038",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18139119835825038"
+    ]
   },
   {
     "id": "1467fec3-ce83-482a-a4a5-a229e14df82d",
