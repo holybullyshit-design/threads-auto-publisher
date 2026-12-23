@@ -57455,10 +57455,13 @@
     "scheduledAt": "2026-12-23T06:42:00.000Z",
     "createdAt": "2026-11-30T05:49:56.456Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17992135241886554",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17992135241886554"
+    ]
   },
   {
     "id": "4395fdd6-2e86-4fdd-9eca-802ca05e0fd7",
