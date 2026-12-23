@@ -53379,10 +53379,13 @@
     "scheduledAt": "2026-12-23T06:40:00.000Z",
     "createdAt": "2026-11-30T03:36:08.075Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18087898157725095",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18087898157725095"
+    ]
   },
   {
     "id": "1c179912-ca96-485c-9014-68074fd08f34",
