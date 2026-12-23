@@ -57480,11 +57480,14 @@
     "scheduledAt": "2026-12-23T09:04:00.000Z",
     "createdAt": "2026-11-30T05:50:37.146Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18420508420088295",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18420508420088295"
+    ]
   },
   {
     "id": "51af24dc-244a-402a-a337-7ae17741ed57",
