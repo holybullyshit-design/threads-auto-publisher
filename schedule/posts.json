@@ -53484,10 +53484,13 @@
     "scheduledAt": "2026-12-24T06:44:00.000Z",
     "createdAt": "2026-11-30T03:39:12.085Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18120854690137573",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18120854690137573"
+    ]
   },
   {
     "id": "1367b4cb-3df0-47a4-bb52-a45d1db309c0",
