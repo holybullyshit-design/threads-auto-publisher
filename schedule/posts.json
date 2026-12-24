@@ -53433,10 +53433,13 @@
     "scheduledAt": "2026-12-24T01:54:00.000Z",
     "createdAt": "2026-11-30T03:37:21.471Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18399468010225443",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18399468010225443"
+    ]
   },
   {
     "id": "59089a05-8887-461c-b529-de36b715b522",
