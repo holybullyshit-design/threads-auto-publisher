@@ -57637,11 +57637,14 @@
     "scheduledAt": "2026-12-24T09:05:00.000Z",
     "createdAt": "2026-11-30T05:54:32.480Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17902993623526280",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17902993623526280"
+    ]
   },
   {
     "id": "9fa2c362-5509-4670-903f-a62028847f17",
