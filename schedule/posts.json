@@ -57789,11 +57789,14 @@
     "scheduledAt": "2026-12-25T08:27:00.000Z",
     "createdAt": "2026-11-30T05:58:52.377Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18226245340352039",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18226245340352039"
+    ]
   },
   {
     "id": "69ffdd63-dbea-463f-b8ae-4fe1cb75d195",
