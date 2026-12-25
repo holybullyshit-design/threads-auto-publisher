@@ -57733,10 +57733,13 @@
     "scheduledAt": "2026-12-25T03:45:00.000Z",
     "createdAt": "2026-11-30T05:57:04.542Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18123868571003650",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18123868571003650"
+    ]
   },
   {
     "id": "d230e7c2-9914-4fa1-aa5d-3886133c21de",
