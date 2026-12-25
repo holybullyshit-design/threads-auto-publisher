@@ -53560,10 +53560,13 @@
     "scheduledAt": "2026-12-25T03:24:00.000Z",
     "createdAt": "2026-11-30T03:41:02.755Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18084896126759455",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18084896126759455"
+    ]
   },
   {
     "id": "b06ffdb4-8966-4173-a849-2b9e31183c7c",
