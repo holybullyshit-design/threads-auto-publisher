@@ -57765,10 +57765,13 @@
     "scheduledAt": "2026-12-25T06:09:00.000Z",
     "createdAt": "2026-11-30T05:57:53.932Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18120189392464700",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18120189392464700"
+    ]
   },
   {
     "id": "d818ee4b-0ff3-4f2f-9358-32bc21d5b853",
