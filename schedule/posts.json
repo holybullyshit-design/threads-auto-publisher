@@ -53533,10 +53533,13 @@
     "scheduledAt": "2026-12-25T01:06:00.000Z",
     "createdAt": "2026-11-30T03:40:26.662Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17977496067172957",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17977496067172957"
+    ]
   },
   {
     "id": "3787e28b-e69e-48d8-9f71-22c6d14ac7d1",
