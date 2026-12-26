@@ -19,6 +19,8 @@ const { analyzeSinsal } = require("./saju/sinsal");
 const { analyzeStrength } = require("./saju/strength");
 const E = require("./saju/elements");
 const N = require("./saju/naming");
+const R = require("./saju/relations");
+const F = require("./sajuFacts");
 
 // 탐색 범위: 실제 독자 연령대(1950~2010). **순서대로** 훑으므로 같은 조건이면 늘 같은 날짜가 나온다.
 const SEARCH_FROM = 1950;
@@ -159,10 +161,115 @@ function proveTenGod(dayStem, element, expectedGroup) {
   return { dayStem, element, group: actual };
 }
 
+/**
+ * 세운(그 해 지지)과 **일지(배우자궁)**의 관계를 엔진으로 집행한다. 2026-12-26 신설.
+ * 신년운세·연애운 소재는 "올해 지지가 내 일지와 충한다" 같은 주장을 하는데, 표를 문자열로
+ * 찍기만 하면 삼재 사고와 같은 구멍이 난다 - 그래서 그 일주를 가진 **진짜 원국**을 찾아
+ * 엔진의 관계 판정표가 실제로 그 관계를 내는지 확인하고, 관계가 없는 일주로 반례까지 만든다.
+ *
+ * @param {string} ilju        성립 일주(예: "을축")
+ * @param {string} yearBranch  그 해 지지(예: "미")
+ * @param {string} kind        기대하는 관계("충"|"육합")
+ */
+function proveIljiYearRelation(ilju, yearBranch, kind) {
+  const hit = findChart({ ilju });
+  if (!hit) throw new Error(`증명 실패: 일주 ${ilju}인 원국을 못 찾았습니다`);
+  const dayBranch = hit.pillars.day.branch;
+  const table = kind === "충" ? R.BRANCH_CHUNG.map((c) => c) : R.BRANCH_YUKHAP.map((h) => h.pair);
+  const ok = table.some((pair) => pair.includes(dayBranch) && pair.includes(yearBranch) && dayBranch !== yearBranch);
+  if (!ok) throw new Error(`증명 실패: 일지 ${dayBranch}와 세운 지지 ${yearBranch}는 ${kind} 관계가 아닙니다`);
+  // 반례: 같은 일간인데 일지가 그 관계가 아닌 원국.
+  // ★ 60갑자에 **실제로 있는** 조합만 찾는다. 천간과 지지는 음양이 같아야 짝이 되므로
+  //   (을=음간 → 축·묘·사·미·유·해), 없는 일주(을자 등)를 findChart에 넘기면 1950~2010년을
+  //   통째로 훑고도 못 찾아 호출 한 번에 24만 건을 계산한다 - 실제로 여기서 멈췄다.
+  const otherStem = ilju[0];
+  const BR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+  const startIdx = BR.indexOf(dayBranch);
+  let counter = null;
+  for (let step = 2; step < 12; step += 2) {
+    const b = BR[(startIdx + step) % 12]; // 같은 음양의 지지만(2칸씩 건너뛴다)
+    if (table.some((pair) => pair.includes(b) && pair.includes(yearBranch))) continue;
+    const c = findChart({ ilju: `${otherStem}${b}` });
+    if (c) { counter = `${label(c)} (일지 ${b} - ${yearBranch}와 ${kind} 아님)`; break; }
+  }
+  return { ilju, dayBranch, yearBranch, kind, provedOn: label(hit), counterExample: counter };
+}
+
+/**
+ * 띠(년지)와 그 해 지지의 관계를 엔진으로 집행한다. 그 띠로 태어난 진짜 원국을 찾아
+ * 년지를 읽고, 관계표가 그 관계를 내는지 확인한다.
+ */
+function proveZodiacYearRelation(yearBranchOfBirth, yearBranch, kind) {
+  const hit = findChart({ yearBranch: yearBranchOfBirth });
+  if (!hit) throw new Error(`증명 실패: 년지 ${yearBranchOfBirth}인 원국을 못 찾았습니다`);
+  if (hit.pillars.year.branch !== yearBranchOfBirth) {
+    throw new Error(`증명 실패: 엔진이 읽은 년지가 ${hit.pillars.year.branch}입니다(기대 ${yearBranchOfBirth})`);
+  }
+  // 두 글자 관계는 짝표에서, 삼합·방합·형은 묶음표에서, 원진은 sajuFacts의 짝표에서 읽는다.
+  // 표를 여기서 다시 쓰지 않는다(단일 출처 - 한쪽만 고쳐지는 사고를 막는다).
+  const pairTables = {
+    충: R.BRANCH_CHUNG.map((c) => c),
+    육합: R.BRANCH_YUKHAP.map((h) => h.pair),
+    파: R.BRANCH_PA.map((c) => c),
+    해: R.BRANCH_HAE.map((c) => c),
+  };
+  const setTables = {
+    삼합: R.BRANCH_SAMHAP.map((x) => x.set),
+    방합: R.BRANCH_BANGHAP.map((x) => x.set),
+    형: [...R.SAM_HYEONG, ...R.SANG_HYEONG],
+  };
+  let ok;
+  if (pairTables[kind]) {
+    ok = pairTables[kind].some((pair) => pair.includes(yearBranchOfBirth) && pair.includes(yearBranch) && yearBranchOfBirth !== yearBranch);
+  } else if (setTables[kind]) {
+    ok = setTables[kind].some((set) => set.includes(yearBranchOfBirth) && set.includes(yearBranch) && yearBranchOfBirth !== yearBranch);
+  } else if (kind === "원진") {
+    const BR = ["자", "축", "인", "묘", "진", "사", "오", "미", "신", "유", "술", "해"];
+    ok = BR[F.getWonjinPartner(BR.indexOf(yearBranchOfBirth))] === yearBranch;
+  } else {
+    throw new Error(`증명 실패: 모르는 관계 종류 ${kind}`);
+  }
+  if (!ok) throw new Error(`증명 실패: ${yearBranchOfBirth}와 ${yearBranch}는 ${kind} 관계가 아닙니다`);
+  return { provedOn: label(hit), birthYearBranch: yearBranchOfBirth, yearBranch, kind };
+}
+
+/**
+ * 입춘이 **실제로 년주를 가르는지** 엔진으로 집행한다. 2026-12-26 신설.
+ * 입춘 1분 전과 1분 후의 원국을 만들어 년주가 전해 간지 → 그 해 간지로 바뀌는지 확인한다.
+ * 절기 날짜를 사실로 넘기려면 검사부터 만들라는 CLAUDE.md 원칙의 집행 쪽 절반이다.
+ */
+function proveIpchunBoundary(ipchun, prevGanji, thisGanji) {
+  const at = new Date(ipchun.kstMs);
+  const mk = (deltaMin) => {
+    const d = new Date(ipchun.kstMs + deltaMin * 60000);
+    return buildChart({
+      year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(),
+      hour: d.getUTCHours(), minute: d.getUTCMinutes(), gender: "male",
+    });
+  };
+  const before = mk(-10);
+  const after = mk(10);
+  if (before.pillars.year.ko !== prevGanji) {
+    throw new Error(`증명 실패: 입춘 10분 전 년주가 ${before.pillars.year.ko}입니다(기대 ${prevGanji})`);
+  }
+  if (after.pillars.year.ko !== thisGanji) {
+    throw new Error(`증명 실패: 입춘 10분 후 년주가 ${after.pillars.year.ko}입니다(기대 ${thisGanji})`);
+  }
+  const hhmm = (d) => `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  return {
+    before: `${ipchun.dateLabel} ${hhmm(new Date(ipchun.kstMs - 10 * 60000))} 출생 → 년주 ${before.pillars.year.ko}`,
+    after: `${ipchun.dateLabel} ${hhmm(new Date(ipchun.kstMs + 10 * 60000))} 출생 → 년주 ${after.pillars.year.ko}`,
+    at: at.toISOString(),
+  };
+}
+
 module.exports = {
   findChart,
+  proveIpchunBoundary,
   proveSamhapSinsal,
   proveDayStemSinsal,
   proveIljuSinsal,
   proveTenGod,
+  proveIljiYearRelation,
+  proveZodiacYearRelation,
 };

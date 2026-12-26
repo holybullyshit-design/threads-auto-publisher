@@ -64,7 +64,20 @@ function sentencesMentioning(text, word) {
 
 // 글이 어떤 삼합 그룹을 대상으로 쓴 건지 찾는다(띠 3개가 다 등장해야 인정 - 한두 개만 스친 글은 제외).
 function detectSamhapGroup(text) {
-  return SAMHAP_BY_ANIMALS.find((g) => g.animals.every((a) => text.includes(a))) || null;
+  const all = SAMHAP_BY_ANIMALS.find((g) => g.animals.every((a) => text.includes(a)));
+  if (all) return all;
+  // 2026-12-26 돌연변이 측정에서 드러난 구멍: **단일 띠로 지목한 삼재 글**은 띠가 하나뿐이라
+  // 위 조건(세 동물 전부)이 성립하지 않고, 그러면 삼재 검사가 **통째로 안 돈다**. 실제로
+  // 팔자궤도 글("돼지띠의 이번 삼재는 2025년에 시작해…")에 삼재 연도를 2037년으로 바꿔도
+  // 통과했다. 사용자 지시로 단일 지목(forkPath)을 늘린 뒤로 이런 글이 생겼다.
+  //
+  // 그래서 **"띠"가 붙은 동물만** 본다. 그 글의 지목 대상은 "돼지띠"이고, 삼재 3년의 글자로
+  // 적힌 "뱀, 말, 양"에는 띠가 안 붙는다 - 그걸 같이 세면 세 그룹이 다 걸려 판정이 흐려진다.
+  // 그래도 두 그룹 이상이 "띠"로 등장하면 어느 쪽 얘기인지 단정할 수 없으므로 보류한다
+  // (검사기 제1원칙: 거짓 양성 0).
+  const withSuffix = SAMHAP_BY_ANIMALS.filter((g) => g.animals.some((a) => text.includes(`${a}띠`)));
+  if (withSuffix.length === 1) return withSuffix[0];
+  return null;
 }
 // 글이 지목한 일간(천간 한 글자 또는 오행)을 찾는다.
 function detectDayStem(text) {
@@ -401,13 +414,25 @@ const CHECKS2 = [
     // 어차피 실측상 우리 글은 대운·세운을 209회·277회 언급하면서 구체값을 단정한 적이 0건이다
     // (전부 "대운에 따라 다르다"는 유보 표현 - 오히려 권장되는 CTA 정보 갭 패턴).
 
-    // 대운/세운에 연도·나이를 못 박은 경우(양방향)
-    const CONCRETE = "(?:19|20)\\d{2}\\s*년|\\d{1,3}\\s*세";
-    for (const m of text.matchAll(new RegExp(`(대운|세운)[^\\n]{0,8}?(${CONCRETE})`, "g"))) {
-      issues.push(`${m[1]}에 구체값 "${m[2].trim()}"을 단정`);
+    // 대운에 연도·나이를 못 박은 경우(양방향). 대운은 생년월일**시**가 있어야 계산되므로
+    // 엔진이 끝까지 단정하지 않는 영역이다 - 연도든 나이든 전부 잡는다.
+    //
+    // ★ 2026-12-26 세운은 분리했다. 그 전까지는 "엔진이 세운의 구체값을 사실로 주지 않는다"가
+    //   전제였는데, 신년운세 소재를 넣으면서 sajuYearFacts가 그 해 간지·오행·입춘을 전부
+    //   계산해서 사실로 넘기게 됐고, 글에 적힌 간지년은 새 검사(간지년 오류)가 연도와 직접
+    //   대조한다. 그러면 "2027년 세운은 정미년"은 **검증되는 주장**이라 막을 이유가 없다
+    //   (실제로 새 사실 블록의 제목 "[검증된 사실 - 2027년 세운]"이 여기 걸렸다).
+    //   나이는 여전히 검증할 방법이 없으므로 세운에서도 그대로 잡는다.
+    const AGE = "\\d{1,3}\\s*세";
+    const YEAR = "(?:19|20)\\d{2}\\s*년";
+    for (const m of text.matchAll(new RegExp(`대운[^\\n]{0,8}?(${YEAR}|${AGE})`, "g"))) {
+      issues.push(`대운에 구체값 "${m[1].trim()}"을 단정`);
     }
-    for (const m of text.matchAll(new RegExp(`(${CONCRETE})\\s*(?:부터\\s*)?(대운|세운)`, "g"))) {
-      issues.push(`${m[2]}에 구체값 "${m[1].trim()}"을 단정`);
+    for (const m of text.matchAll(new RegExp(`(${YEAR}|${AGE})\\s*(?:부터\\s*)?대운`, "g"))) {
+      issues.push(`대운에 구체값 "${m[1].trim()}"을 단정`);
+    }
+    for (const m of text.matchAll(new RegExp(`세운[^\\n]{0,8}?(${AGE})|(${AGE})\\s*(?:부터\\s*)?세운`, "g"))) {
+      issues.push(`세운에 구체값 "${(m[1] || m[2]).trim()}"을 단정`);
     }
     // 격국은 **실제 격국 이름**만 본다(아무 2~4글자나 잡으면 "이중인격"이 걸린다)
     const GYEOKGUK = ["정관격", "편관격", "칠살격", "식신격", "상관격", "정재격", "편재격", "정인격", "편인격", "건록격", "양인격", "곡직격", "염상격", "가색격", "종혁격", "윤하격"];
@@ -442,10 +467,19 @@ const CHECKS2 = [
     if (bang && !info.samjaeBanghap.name.startsWith(bang)) {
       issues.push(`${g.key} 삼재를 ${bang}으로(실제 ${info.samjaeBanghap.name.split("(")[0]})`);
     }
-    // 아직 안 온 띠에게 임박하다고 썼으면
+    // 아직 안 온 띠에게 임박하다고 썼으면.
+    // 2026-12-26 수정: 예전엔 status !== "current"이면 "내년부터"를 **무조건** 틀렸다고 했는데,
+    // 삼재 시작 1년 전인 해에는 "내년부터"가 사실이다. 2026년엔 그런 띠가 하나도 없어서
+    // (인오술 2년 전 / 사유축 5년 / 신자진 8년) 이 버그가 드러나지 않았다. 2027년에는
+    // 인오술(호랑이·말·개)이 정확히 1년 전이라, 맞는 글을 틀렸다고 반려하게 된다 -
+    // 검사기 제1원칙(거짓 양성 0) 위반이므로 남은 햇수로 갈라서 본다.
     if (info.status !== "current") {
-      const w = ["올해부터", "내년부터", "내년 삼재", "지금부터 3년", "앞으로 3년", "올해가 삼재", "내년이 삼재"].find((x) => text.includes(x));
-      if (w) issues.push(`"${w}"로 썼지만 ${g.key} 삼재는 ${info.startYear}~${info.endYear}년(지금 ${info.refYear}년, 직전은 ${info.prevEndYear}년에 끝남)`);
+      const nextYearWord = ["내년부터", "내년 삼재", "내년이 삼재"].find((x) => text.includes(x));
+      if (nextYearWord && info.yearsUntilStart !== 1) {
+        issues.push(`"${nextYearWord}"로 썼지만 ${g.key} 삼재는 ${info.startYear}~${info.endYear}년(지금 ${info.refYear}년, ${info.yearsUntilStart}년 남음)`);
+      }
+      const nowWord = ["올해부터", "지금부터 3년", "앞으로 3년", "올해가 삼재"].find((x) => text.includes(x));
+      if (nowWord) issues.push(`"${nowWord}"로 썼지만 ${g.key} 삼재는 ${info.startYear}~${info.endYear}년(지금 ${info.refYear}년, 직전은 ${info.prevEndYear}년에 끝남)`);
     } else {
       // 2026-10-07 돌연변이 테스트에서 마지막까지 안 걸리던 것: **이미 진행 중인 띠**에게
       // "내년부터 삼재"라고 써도 통과했다(진행 중이 아닐 때만 검사했기 때문).
@@ -490,7 +524,10 @@ const CHECKS2 = [
     // 한다. "직전"이라는 말이 없어도 봐야 한다(기존 검사는 "직전 삼재"가 붙은 경우만 봤다).
     // 2026-10-10 돌연변이에서 2018→2030으로 바꿔도 통과했다 — 2030은 다음 삼재 구간 안이라
     // 아래 일반 검사를 빠져나갔다. "끝나/끝날" 같은 미래형은 건드리지 않는다(거짓 양성 방지).
-    for (const m of text.matchAll(/((?:20)\d{2})\s*년[^\n]{0,10}?끝(?:난|났)/g)) {
+    // 2026-12-26: `끝(?:난|났)`이 "2030년에 **끝난다**"(미래형)까지 잡아서, "이 삼재는 2028년에
+    // 시작해 2030년에 끝난다"는 **맞는 문장**을 오탐했다(주석은 미래형을 안 본다고 했는데
+    // 정규식이 달랐다). "끝난 줄/끝난 지"(과거 인식)는 그대로 보고 "끝난다"만 뺀다.
+    for (const m of text.matchAll(/((?:20)\d{2})\s*년[^\n]{0,10}?끝(?:났|난(?!다))/g)) {
       const sent = text.split(/[.\n?!]/).find((x) => x.includes(m[0]) && x.includes("삼재"));
       if (!sent) continue;
       const y = Number(m[1]);
@@ -506,14 +543,127 @@ const CHECKS2 = [
       if (!sent) continue;
       const inCurrent = y >= info.startYear && y <= info.endYear;
       const inPrev = info.prevEndYear && y >= info.prevEndYear - 2 && y <= info.prevEndYear;
-      if (!inCurrent && !inPrev) issues.push(`삼재 연도로 ${y}년(${g.key} 삼재는 ${info.startYear}~${info.endYear}년)`);
+      // 글을 쓰는 해, 그리고 신년 글이 다루는 **다음 해**는 삼재 구간이 아니어도 정상이다
+      // ("지금 2027년인데 삼재는 2028년부터야" / 12월에 쓰는 내년 신년운세 글).
+      // 2026-12-26 전 분기 측정에서 이 두 모양이 오탐으로 걸렸다 - 신년 글은 기준연도와
+      // 대상연도를 반드시 숫자로 쓴다. 대신 구간 표기(20\d\d~20\d\d)와 "이번/직전 삼재
+      // 시작·종료" 검사는 그대로라, 구간 자체를 틀리게 쓰면 여전히 잡힌다.
+      const isRefYear = y === info.refYear || y === info.refYear + 1;
+      if (!inCurrent && !inPrev && !isRefYear) issues.push(`삼재 연도로 ${y}년(${g.key} 삼재는 ${info.startYear}~${info.endYear}년)`);
     }
     return issues.length ? `삼재 오류: ${issues.join(", ")}` : null;
   },
 ];
 
+// ── 신년운세(세운) 전용 검사 — 2026-12-26 추가 ───────────────────────────────
+// CLAUDE.md: "절기 이름·절기 전환 날짜는 사실 블록에 없으므로 금지한다. 필요해지면 **검사부터
+// 만들고** 절기 날짜를 사실로 넘겨라." 신년운세는 입춘을 빼고 쓸 수 없는 소재라 그 순서대로
+// 검사를 먼저 만들었다. 셋 다 "글이 숫자로 단정한 것"만 본다 - 해석은 건드리지 않는다.
+const Y = require("./sajuYearFacts");
+
+const GANJI_YEAR_RE = new RegExp(`(${STEMS_KO.join("|")})(${BRANCHES_KO.join("|")})\\s*년`, "g");
+
+const CHECKS3 = [
+  // 15) 간지년 ↔ 서력 연도. "2027년은 정미년" / "정미년(2027)" / "2027년 정미년생"
+  //     대운·월운 간지는 년주가 아니므로, 사이에 그런 말이 끼면 판정을 보류한다.
+  function ganjiYear(text) {
+    const issues = [];
+    const SKIP = /대운|월주|월운|일주|일진|세월|소운/;
+    for (const line of text.split(/\n/)) {
+      for (const m of line.matchAll(GANJI_YEAR_RE)) {
+        const ganji = m[1] + m[2];
+        const si = STEMS_KO.indexOf(m[1]);
+        const bi = BRANCHES_KO.indexOf(m[2]);
+        const at = m.index;
+        // 같은 줄에서 이 간지년과 가장 가까운 서력 연도를 찾는다(앞/뒤 12자 이내).
+        // ★ 연도 표기는 "2027년" 또는 "(2027)" 만 인정한다. 맨숫자까지 받으면 글 안의
+        //   ISO 날짜("2027-01-10 = 병오년 · 신축월", 증명 줄의 생년월일)를 연주 주장으로
+        //   오인한다 - 실제로 신년 사실 블록에서 이 모양으로 오탐했다(거짓 양성 0 원칙).
+        for (const ym of line.matchAll(/((?:19|20)\d{2})\s*년|\(\s*((?:19|20)\d{2})\s*\)/g)) {
+          const y = Number(ym[1] || ym[2]);
+          const gap = ym.index > at ? ym.index - (at + m[0].length) : at - (ym.index + ym[0].length);
+          if (gap < 0 || gap > 12) continue;
+          const span = line.slice(Math.min(at, ym.index), Math.max(at + m[0].length, ym.index + ym[0].length));
+          if (SKIP.test(span)) continue;
+          if (Y.yearStemIndex(y) !== si || Y.yearBranchIndex(y) !== bi) {
+            const real = Y.getYearPillar(y).ganji;
+            issues.push(`${y}년을 ${ganji}년으로(실제 ${real}년)`);
+          }
+        }
+      }
+    }
+    return issues.length ? `간지년 오류: ${[...new Set(issues)].join(", ")}` : null;
+  },
+
+  // 16) 입춘 날짜·시각. 글이 "입춘 2월 4일" 식으로 날짜를 적었으면 실제 절기 시각과 대조한다.
+  //     어느 해의 입춘인지는 같은 줄의 서력 연도로, 없으면 글 기준일의 해와 그 다음 해로 본다
+  //     (연초 글은 올해 입춘을, 연말 글은 내년 입춘을 말한다). 둘 중 하나에 맞으면 통과.
+  function ipchun(text, { dateKey } = {}) {
+    if (!text.includes("입춘")) return null;
+    const baseYear = dateKey ? Number(String(dateKey).slice(0, 4)) : new Date().getUTCFullYear();
+    const issues = [];
+    for (const line of text.split(/\n/)) {
+      if (!line.includes("입춘")) continue;
+      // ★ "1월 1일이 아니라 입춘이다"처럼 날짜가 입춘 **앞**에 오는 문장은 입춘 날짜를
+      //   주장한 게 아니다(오히려 맞는 말이다). 그래서 입춘 뒤 15자 안의 날짜만 본다 -
+      //   신년 사실 블록이 바로 이 모양이라 첫 구현이 오탐했다.
+      const ats = [...line.matchAll(/입춘/g)].map((m) => m.index);
+      const yearsOnLine = [...line.matchAll(/((?:20)\d{2})\s*년/g)].map((m) => Number(m[1]));
+      const candidates = [...new Set(yearsOnLine.length ? yearsOnLine : [baseYear, baseYear + 1])];
+      let facts;
+      try {
+        facts = candidates.map((y) => Y.getIpchun(y));
+      } catch (err) {
+        continue; // 절기표 범위 밖이면 판정하지 않는다
+      }
+      for (const m of line.matchAll(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/g)) {
+        if (!ats.some((a) => m.index > a && m.index - a <= 15)) continue; // 입춘 바로 뒤의 날짜만
+        const mm = Number(m[1]);
+        const dd = Number(m[2]);
+        if (!facts.some((f) => f.month === mm && f.day === dd)) {
+          issues.push(`입춘을 ${mm}월 ${dd}일로(실제 ${facts.map((f) => f.dateLabel).join(" 또는 ")})`);
+        }
+      }
+      for (const m of line.matchAll(/(\d{1,2})\s*시\s*(\d{1,2})\s*분/g)) {
+        if (!ats.some((a) => m.index > a && m.index - a <= 40)) continue; // 시각은 날짜 뒤에 오므로 여유를 둔다
+        const hh = Number(m[1]);
+        const mi = Number(m[2]);
+        if (!facts.some((f) => f.hour === hh && f.minute === mi)) {
+          issues.push(`입춘 시각을 ${hh}시 ${mi}분으로(실제 ${facts.map((f) => f.hour + "시 " + String(f.minute).padStart(2, "0") + "분").join(" 또는 ")})`);
+        }
+      }
+    }
+    return issues.length ? `입춘 오류: ${[...new Set(issues)].join(", ")}` : null;
+  },
+
+  // 17) 띠 ↔ 두 글자 관계어. "호랑이띠는 축미충" 처럼 그 띠의 지지가 관계어에 없으면 틀렸다.
+  //     한 줄의 띠가 **전부** 어긋날 때만 잡는다(하나라도 맞으면 보류) - 거짓 양성 0 원칙.
+  function zodiacRelationWord(text) {
+    const ANIMAL_ALT = ANIMALS.join("|");
+    const animalRe = new RegExp(`(${ANIMAL_ALT})띠`, "g");
+    // 2026-12-26 전수 검사에서 드러난 거짓 양성: "돼지띠 **글자인 해**(亥)가 있어야" 의
+    // "자인 해"를 자+인+해로 읽어 6건을 오탐했다. 관계어는 글에서 늘 **붙여** 쓰므로
+    // (축미충/오미합) 사이 공백을 허용하지 않고, 앞이 한글이면(=단어 꼬리면) 보지 않는다.
+    const relRe = new RegExp(`(?<![가-힣])(${BRANCHES_KO.join("|")})(${BRANCHES_KO.join("|")})(충|합|파|해|형)`, "g");
+    const issues = [];
+    for (const line of text.split(/\n/)) {
+      const animals = [...new Set([...line.matchAll(animalRe)].map((m) => m[1]))];
+      if (!animals.length) continue;
+      const branches = animals.map((a) => BRANCHES_KO[ANIMALS.indexOf(a)]);
+      for (const m of line.matchAll(relRe)) {
+        const pair = [m[1], m[2]];
+        if (pair[0] === pair[1]) continue; // 자형(진진 등)은 별도 검사 영역
+        if (!branches.some((b) => pair.includes(b))) {
+          issues.push(`${animals.map((a) => a + "띠").join("·")}에 ${m[0]}(${pair.join("")}는 ${pair.map((b) => ANIMALS[BRANCHES_KO.indexOf(b)] + "띠").join("·")})`);
+        }
+      }
+    }
+    return issues.length ? `띠-관계 불일치: ${[...new Set(issues)].join(", ")}` : null;
+  },
+];
+
 // 글 한 편(파트 전체를 합친 문자열)을 검사한다. 반환: 문제 설명 배열(빈 배열이면 통과).
-const ALL_CHECKS = [...CHECKS, ...CHECKS2];
+const ALL_CHECKS = [...CHECKS, ...CHECKS2, ...CHECKS3];
 
 function checkSajuClaims(text, opts = {}) {
   if (!text) return [];

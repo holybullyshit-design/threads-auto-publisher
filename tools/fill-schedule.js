@@ -15,7 +15,9 @@ const crypto = require("crypto");
 const accountsStore = require("../server/lib/accountsStore");
 const { readSchedule, writeSchedule } = require("../server/lib/githubStore");
 const { withJitter } = require("../server/lib/scheduleStore");
-const { writeThreadDraft, TOPICS, pickTopicIds, pickHookFormatIds, HIT_FORMULA_TOPIC_IDS, HIT_FORMULA_HOOK_IDS } = require("../server/skills/taebaekSajuDraftWriter");
+const { writeThreadDraft, TOPICS, pickTopicIds, pickHookFormatIds, HIT_FORMULA_TOPIC_IDS, HIT_FORMULA_HOOK_IDS, NEW_YEAR_TOPIC_IDS } = require("../server/skills/taebaekSajuDraftWriter");
+// 하루 3개 · 오전/오후/저녁 배치(2026-12-26 사용자 지시). 시간 규칙의 유일한 출처다.
+const Bands = require("./lib/dailyBands");
 
 const RETRY_ATTEMPTS = 3;
 // 2026-09-02: 시간대 배치는 데이터 기반 계산(computeSlotsWithMorningAnchor, tools/lib/optimalSlots.js)
@@ -23,7 +25,9 @@ const RETRY_ATTEMPTS = 3;
 // 22시 마지노선, 매일 새로 랜덤)을 쓴다. optimalSlots.js 자체는 남겨뒀다(다른 곳에서 참고용).
 // 댓글 유도형(생년월일시 남기는 상담체, 연리지실타래/아해사주 하루 1개)은 이 스크립트가 만드는
 // 게 아니라 완전히 별도 경로에서 생성되는 기존 글이라 - 손대지 않는다(시간도 고정 가정 안 함).
-const VIRAL_MORNING_DAILY_SLOTS = 4;
+// 2026-12-26 사용자 지시로 하루 총 3개가 됐다(그 전엔 5개). viral-morning 계정은 그 3개 중
+// 1개가 댓글유도 글(tools/fill-comment-anchor.js가 따로 만든다)이라 이 스크립트의 목표는 2개다.
+const VIRAL_MORNING_DAILY_SLOTS = Bands.DAILY_TOTAL - 1; // = 2
 
 const { VIRAL_PROFILES } = require("../server/config/viralProfiles");
 
@@ -39,6 +43,15 @@ const HIT_RATIO = (() => {
 const PER_DAY_OVERRIDE = (() => {
   const arg = process.argv.find((a) => a.startsWith("--per-day="));
   return arg ? Number(arg.split("=")[1]) : null;
+})();
+// 2026-12-26: 연초에 신년(세운) 소재 비중을 올리는 옵션. --topic-boost=sinnyeon이면 신년
+// 소재가 셔플백에 3배로 들어간다(소재를 통째로 바꾸지는 않는다 - 10월 골격 과용 사고 때문).
+const TOPIC_BOOST = (() => {
+  const arg = process.argv.find((a) => a.startsWith("--topic-boost="));
+  if (!arg) return null;
+  const v = arg.split("=")[1];
+  if (v === "sinnyeon") return NEW_YEAR_TOPIC_IDS;
+  return v.split(",").map((x) => x.trim()).filter(Boolean);
 })();
 const MODE = process.argv[2];
 const ACCOUNT_LABEL = process.argv[3];
@@ -304,7 +317,7 @@ async function main() {
   // "바이럴이 아닌" 글(=댓글유도 글, 어떤 시각이든 무관 - 17시라고 고정하지 않는다)과 가장
   // 가까운 슬롯 하나를 버리고 나머지 4개를 쓴다. 그 날 댓글유도 글이 아직 없으면 그냥 마지막
   // (가장 늦은) 슬롯을 버린다.
-  const targetSlotsPerDay = PER_DAY_OVERRIDE || (MODE === "comprehensive" ? 5 : VIRAL_MORNING_DAILY_SLOTS);
+  const targetSlotsPerDay = PER_DAY_OVERRIDE || (MODE === "comprehensive" ? Bands.DAILY_TOTAL : VIRAL_MORNING_DAILY_SLOTS);
 
   const { posts: currentPosts } = await readSchedule();
   const existingCounts = countExistingByDate(currentPosts, account.id, MODE);
@@ -332,17 +345,20 @@ async function main() {
       // 그 날 이미 있는 모든 글 시각(댓글유도 글 포함)을 고정점으로 두고 새 시각을 계획한다
       // (planDayTimes 주석 참고 - 예전 dayLabels[already + i] 방식의 뒤로 밀림 사고 대응).
       const dayExisting = existingTimesByDate[cursor] || [];
-      let planned = planDayTimes(cursor, dayExisting, need);
-      // 하루 2개만 올리는 계정(노출 제한 중인 팔자명가)은 오전에 몰리면 하루 커버리지가 나빠진다.
-      // 빈 날에 2개를 새로 넣는 경우엔 오전(07~09시) + 저녁(17~19시)으로 벌린다.
-      if (planned && PER_DAY_OVERRIDE === 2 && need === 2 && dayExisting.length === 0) {
+      // 2026-12-26: 하루 3개(오전·오후·저녁)로 바뀌면서 시각 계획을 구간 방식으로 바꿨다.
+      // 하루 4개 이상을 요구하는 경우(--per-day=4 등)에만 예전 "07~09시 시작 + 2~3시간 간격"
+      // 방식(planDayTimes)으로 떨어진다 - 구간은 셋뿐이라 4개를 넣을 수 없기 때문.
+      let planned;
+      if (targetSlotsPerDay <= Bands.DAILY_TOTAL) {
         const dayZero = Date.parse(`${cursor}T00:00:00Z`) - 9 * 3600 * 1000;
-        const morning = 7 * 60 + Math.floor(Math.random() * 110); // 07:00~08:50
-        const evening = 17 * 60 + Math.floor(Math.random() * 120); // 17:00~19:00
-        planned = [dayZero + morning * 60000, dayZero + evening * 60000];
+        const fixedMins = dayExisting.map((ms) => msToKstMinuteOfDay(ms));
+        const mins = Bands.planBandMinutes(fixedMins, need);
+        planned = mins ? mins.map((m) => dayZero + m * 60000) : null;
+      } else {
+        planned = planDayTimes(cursor, dayExisting, need);
       }
       if (!planned) {
-        console.log(`  ${cursor}: 기존 글 사이에 규칙(07~09시 시작/2시간 이상 간격/22시 이전)에 맞는 자리가 없어 건너뜀 - 확인 필요`);
+        console.log(`  ${cursor}: 기존 글과 2시간 이상 떨어진 빈 구간(오전/오후/저녁)이 부족해 건너뜀 - 확인 필요`);
       } else {
         const labels = planned.map((ms) => minutesToHHMM(msToKstMinuteOfDay(ms)));
         const fixedLabels = dayExisting.map((ms) => minutesToHHMM(msToKstMinuteOfDay(ms))).sort();
@@ -368,6 +384,7 @@ async function main() {
   // 공식 적용 여부를 잡 순서대로 배분한다(5개 중 4개 = 80%).
   const hitFlags = jobs.map((_, i) => (HIT_RATIO >= 1 ? true : HIT_RATIO <= 0 ? false : i % Math.round(1 / (1 - HIT_RATIO)) !== Math.round(1 / (1 - HIT_RATIO)) - 1));
   console.log(`  터진 글 공식 적용: ${hitFlags.filter(Boolean).length}/${jobs.length}건 (비율 ${HIT_RATIO})`);
+  if (TOPIC_BOOST) console.log(`  소재 가중: ${TOPIC_BOOST.join(", ")} (셔플백 3배)`);
 
   const profile = MODE === "viral-morning" ? VIRAL_PROFILES[ACCOUNT_LABEL] : null;
   // 2026-11-14: comprehensive 모드(팔자궤도·팔자장인)는 VIRAL_PROFILES에 없어 profile이 null이라
@@ -378,7 +395,7 @@ async function main() {
     (profile && profile.speechLevel) || (account.persona && account.persona.speechLevel) || undefined;
   const topicPool = profile ? TOPICS.filter((t) => profile.topicIds.includes(t.id)) : TOPICS;
   const poolIds = profile ? profile.topicIds : undefined;
-  const topicIds = pickTopicIds(jobs.length, poolIds);
+  const topicIds = pickTopicIds(jobs.length, poolIds, TOPIC_BOOST);
   const hookFormatIds = pickHookFormatIds(jobs.length);
   // 2026-10-30: 공식 적용 글도 소재·훅을 셔플백에서 뽑아 넘긴다.
   // 예전엔 공식 글에 topicId/hookFormatId를 주지 않고 엔진의 pickRandom에 맡겼는데, 그건
@@ -386,7 +403,7 @@ async function main() {
   // 안에서 무작위로 반복됐고, 실측으로 "<이 세 띠, OO살 TOP 3다>" 한 골격이 9월 초 2~4%에서
   // 10월 20~38%까지 올라갔다. 같은 기간 3,000회+ 터진 글 비율은 11%→3%로 무너졌다.
   // 셔플백은 한 바퀴를 다 돌기 전에 같은 값을 다시 주지 않으므로 고르게 퍼진다.
-  const hitTopicIds = pickTopicIds(jobs.length, (poolIds || TOPICS.map((t) => t.id)).filter((id) => HIT_FORMULA_TOPIC_IDS.includes(id)));
+  const hitTopicIds = pickTopicIds(jobs.length, (poolIds || TOPICS.map((t) => t.id)).filter((id) => HIT_FORMULA_TOPIC_IDS.includes(id)), TOPIC_BOOST);
   const hitHookIds = pickHookFormatIds(jobs.length, HIT_FORMULA_HOOK_IDS);
 
   let saved = 0;

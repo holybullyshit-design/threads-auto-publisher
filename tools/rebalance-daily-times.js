@@ -14,6 +14,7 @@
 
 require("dotenv").config();
 const { atomicUpdateSchedule } = require("../server/lib/githubStore");
+const Bands = require("./lib/dailyBands");
 
 const ACCOUNTS = ["연리지 실타래", "아해사주", "팔자명가", "팔자궤도", "팔자장인"];
 const VIRAL_ACCOUNTS = new Set(["연리지 실타래", "아해사주"]);
@@ -35,25 +36,16 @@ function minutesToHHMM(totalMinutes) {
   return `${String(h).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 
-// tools/fill-schedule.js와 동일한 로직(그 파일 주석 참고, 4차 개정 - 앵커 회피 방식).
-// 오전 코어(7~9시)만 고정 앵커, 나머지는 순서대로 2~3시간씩 쌓는다. 댓글유도 글(anchorMin,
-// KST 분 단위)이 있으면 그 시각과 2시간 미만으로 가까워지는 슬롯을 "앵커+2시간"으로 건너뛰어
-// 피해간다 - "5개 만들고 가까운 거 버리기" 방식은 버린 자리 양옆 간격이 안 보장돼서 실측으로
-// 2시간 미만 간격 사고가 났었다.
-function generateDailySlots(count = 5, anchorMin = null) {
-  const AM_CORE_START = 7 * 60, AM_CORE_END = 9 * 60;
-  const MIN_GAP_MIN = 120, MAX_GAP_MIN = 180;
-  const ANCHOR_MARGIN_MIN = 120;
-
-  const slots = [AM_CORE_START + Math.random() * (AM_CORE_END - AM_CORE_START)];
-  while (slots.length < count) {
-    let next = slots[slots.length - 1] + MIN_GAP_MIN + Math.random() * (MAX_GAP_MIN - MIN_GAP_MIN);
-    if (anchorMin !== null && Math.abs(next - anchorMin) < ANCHOR_MARGIN_MIN) {
-      next = anchorMin + ANCHOR_MARGIN_MIN;
-    }
-    slots.push(next);
-  }
-  return slots.map(minutesToHHMM);
+// 2026-12-26 개정: 하루 3개 · 오전/오후/저녁 배치로 바뀌면서, 시각 규칙을 이 파일에
+// 복사해두지 않고 tools/lib/dailyBands.js에서 읽는다. 예전에는 fill-schedule.js의
+// generateDailySlots를 그대로 베껴놓고 "두 파일이 항상 같아야 한다"고 주석으로만
+// 묶어뒀는데(CLAUDE.md), 복사본은 결국 한쪽만 고쳐진다.
+//
+// 앵커(댓글유도 글)는 고정점으로 넘기면 planBandMinutes가 그 구간을 비껴간다.
+function generateDailySlots(count, anchorMin = null) {
+  const fixed = anchorMin !== null ? [Math.round(anchorMin)] : [];
+  const mins = Bands.planBandMinutes(fixed, count);
+  return mins ? mins.map(minutesToHHMM) : null;
 }
 
 function msToKstMinuteOfDay(ms) {
@@ -99,6 +91,10 @@ async function main() {
 
         const anchorMin = anchorMs !== null ? msToKstMinuteOfDay(anchorMs) : null;
         let slots = generateDailySlots(targets.length, anchorMin); // 앵커 있으면 자동 회피
+        if (!slots) {
+          console.log(`  ${day} (${acct}): 빈 구간(오전/오후/저녁)이 부족해 재배치하지 않음 - 하루 글 수를 먼저 확인하세요`);
+          continue;
+        }
 
         targets.forEach((p, idx) => {
           const hhmm = slots[idx % slots.length];

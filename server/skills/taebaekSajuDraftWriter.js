@@ -30,6 +30,8 @@ const { checkSajuClaims } = require("../lib/sajuClaimChecker");
 // 사실 블록에 적는 판별법을 **실제 사주로 엔진이 집행**해서 확인한다(2026-10-08 사용자 지시).
 // 표를 문장으로 렌더링만 하던 게 삼재 사고의 틈이었다 - 이제 글에 적기 전에 돌려본다.
 const Prover = require("../lib/sajuFactProver");
+// 신년운세(세운) 전용 사실 계산기 — 그 해 간지·입춘·띠별 관계·삼재 현황을 전부 계산해서 넘긴다.
+const Y = require("../lib/sajuYearFacts");
 
 // 2026-09-10 사용자 지시: "프로필 확인해보세요" 류는 클릭해서 뭘 하면 되는지가 없어서
 // 조회수 대비 전환이 거의 안 됨(실측: 팔자장인/팔자궤도 조회수 대비 팔로워·답글 전환율이
@@ -165,9 +167,17 @@ function shuffled(arr) {
 // 시기형(재성/관성)은 셔플백에 1장만, 나머지 소재는 3장씩 넣어서 등장 빈도를 1/3로 줄인다
 // (완전히 빼지는 않는다 - 소재 다양성 자체는 유지해야 반복처럼 안 보인다).
 const LOW_PERFORMING_TOPIC_IDS = new Set(["sipseong-jaeseong", "sipseong-gwanseong"]);
+// 신년(세운) 소재 묶음. 연초에 비중을 올릴 때 --topic-boost=sinnyeon으로 지정한다.
+const NEW_YEAR_TOPIC_IDS = ["sinnyeon-ganji", "sinnyeon-ddi", "sinnyeon-samjae", "sinnyeon-ilgan", "sinnyeon-baeujagung"];
 
-function pickTopicIds(count, topicIds = TOPICS.map((t) => t.id)) {
-  const weighted = topicIds.flatMap((id) => (LOW_PERFORMING_TOPIC_IDS.has(id) ? [id] : [id, id, id]));
+// 2026-12-26: 신년 소재를 한철(연초) 동안 더 자주 쓰려고 가중치 인자를 뒀다. 소재를 통째로
+// 신년으로 바꾸지 않는 이유는 10월 사고(같은 골격 과용으로 노출 48% 하락) 때문이다 - 한 소재군에
+// 몰면 제목 골격이 수렴한다. boostIds에 든 소재는 셔플백에 3배(=9장) 들어간다.
+function pickTopicIds(count, topicIds = TOPICS.map((t) => t.id), boostIds = null) {
+  const boost = boostIds ? new Set(boostIds) : null;
+  const weighted = topicIds.flatMap((id) =>
+    LOW_PERFORMING_TOPIC_IDS.has(id) ? [id] : boost && boost.has(id) ? [id, id, id, id, id, id, id, id, id] : [id, id, id]
+  );
   const result = [];
   let bag = [];
   while (result.length < count) {
@@ -205,6 +215,76 @@ function proofLine(sinsalId, groupBranchIndices, targetIndex) {
     `엔진 확인(실제 원국으로 계산함): ${ok.provedOn} → 성립`,
     counter ? `반례(같은 띠인데 ${target}이 없음): ${counter.counterExample} → 미성립. "이 띠라고 다 붙는 건 아니다"를 이 근거로 쓸 것.` : null,
   ].filter(Boolean).join("\n");
+}
+
+// 받침 유무에 따른 조사 보정. 사실 블록 문장을 AI가 그대로 베껴 쓰는 경우가 있어서
+// "화은 / 미과" 같은 어색한 조사가 글에 섞이지 않게 맞춰준다.
+function josa(word, withBatchim, withoutBatchim) {
+  const code = word.charCodeAt(word.length - 1);
+  const has = code >= 0xac00 && code <= 0xd7a3 ? (code - 0xac00) % 28 !== 0 : false;
+  return word + (has ? withBatchim : withoutBatchim);
+}
+const eun = (w) => josa(w, "은", "는");
+const gwa = (w) => josa(w, "과", "와");
+const ga = (w) => josa(w, "이", "가");
+// 조사만 돌려주는 버전(앞에 이미 단어를 쓴 자리에 붙인다).
+function particle(word, withBatchim, withoutBatchim) {
+  const code = word.charCodeAt(word.length - 1);
+  const has = code >= 0xac00 && code <= 0xd7a3 ? (code - 0xac00) % 28 !== 0 : false;
+  return has ? withBatchim : withoutBatchim;
+}
+
+// 같은 글자끼리 성립하는 관계(짝 증명 불가 - 그 띠의 원국을 찾는 증명으로 대신한다).
+const SELF_KINDS = new Set(["같은 글자", "자형"]);
+
+const SAENG = { 목: "화", 화: "토", 토: "금", 금: "수", 수: "목" };
+const GEUK = { 목: "토", 토: "수", 수: "화", 화: "금", 금: "목" };
+
+// 신년운세 글이 말하는 "그 해"가 몇 년인지. 11~12월에 쓰는 글은 다음 해 신년운세를,
+// 1~10월에 쓰는 글은 그 해를 말한다. 글 자체의 기준일에서만 뽑으므로 결정론적이다.
+function targetYearOf(dateKey) {
+  if (!dateKey) throw new Error("신년 소재는 기준일(dateKey)이 반드시 필요합니다 - 연도를 추측하지 않습니다.");
+  const y = Number(String(dateKey).slice(0, 4));
+  const m = Number(String(dateKey).slice(5, 7));
+  if (!Number.isInteger(y) || !Number.isInteger(m)) throw new Error(`기준일 형식 오류: ${dateKey}`);
+  return m >= 11 ? y + 1 : y;
+}
+
+// 세운 소재의 "엔진이 실제로 돌려본 근거" 줄. 표를 문자열로 찍기만 하던 게 삼재 사고의
+// 틈이었으므로(CLAUDE.md), 신년 소재도 같은 방식으로 진짜 원국을 찾아 관계를 집행한다.
+function iljiProofLine(ilju, yearBranch, kind) {
+  const p = Prover.proveIljiYearRelation(ilju, yearBranch, kind);
+  return [
+    `엔진 확인(실제 원국으로 계산함): ${p.provedOn} → 일지 ${ga(p.dayBranch)} ${gwa(yearBranch)} ${kind} 성립`,
+    p.counterExample ? `반례(같은 일간인데 일지가 다름): ${p.counterExample} → 미성립. "일간이 같아도 일지가 다르면 안 걸린다"를 이 근거로 쓸 것.` : null,
+  ].filter(Boolean).join("\n");
+}
+
+// 그 띠로 태어난 **진짜 원국**을 찾아 엔진이 읽은 년지가 실제로 그 띠인지 확인한다.
+// 관계가 없는 소재(삼재·같은 글자)에도 증명 줄이 비지 않게 하려는 것이다.
+// 입춘이 실제로 년주를 가르는 것을 엔진이 돌려서 보여준다. 이게 "1월은 아직 전해다"라는
+// 주장의 근거다 - AI가 기억으로 쓰는 게 아니라 계산된 사실로 쓰게 한다.
+function ipchunProofLine(ip, prevGanji, thisGanji) {
+  const p = Prover.proveIpchunBoundary(ip, prevGanji, thisGanji);
+  return `엔진 확인(입춘 경계를 실제 원국으로 계산함): ${p.before} / ${p.after}`;
+}
+
+function samhapProofLine(animalIndex) {
+  const branch = BRANCHES_KO[animalIndex];
+  const c = Prover.findChart({ yearBranch: branch });
+  if (!c) throw new Error(`증명 실패: 년지 ${branch}인 원국을 못 찾았습니다`);
+  if (c.pillars.year.branch !== branch) throw new Error(`증명 실패: 엔진이 읽은 년지가 ${c.pillars.year.branch}입니다`);
+  return `엔진 확인(실제 원국으로 계산함): ${c.input.year}-${String(c.input.month).padStart(2, "0")}-${String(c.input.day).padStart(2, "0")} ${c.summary} → 년지 ${branch}(${ANIMALS[animalIndex]}띠) 확인`;
+}
+
+function zodiacProofLine(birthBranch, yearBranch, kind) {
+  const p = Prover.proveZodiacYearRelation(birthBranch, yearBranch, kind);
+  return `엔진 확인(실제 원국으로 계산함): ${p.provedOn} → 년지 ${ga(birthBranch)} ${gwa(yearBranch)} ${kind} 성립`;
+}
+
+function tenGodProofLine(dayStem, element, group) {
+  const p = Prover.proveTenGod(dayStem, element, group);
+  return `엔진 확인(십성 도출 규칙으로 집행함): 일간 ${p.dayStem}에게 ${eun(p.element)} ${p.group}`;
 }
 
 // 소재 뱅크 — 각 항목이 build(dateKey)를 실행하면, 그 소재에 필요한 "검증된 사실 블록"
@@ -444,6 +524,167 @@ ${yearsLine}
 판별법: ${memberAnimals}띠는 ${info.samjaeBanghap.name} 3년 동안 삼재를 겪는다(정통 방합 기준 공식).
 ${timing}
 의미: 삼재라고 다 나쁜 게 아니다. 원국에 그 삼재 방합 오행이 이미 자리잡고 있으면 오히려 정리·결실의 시기로 풀리기도 한다.`;
+    },
+  },
+  // ── 신년운세(세운) 소재 — 2026-12-26 신설 ──────────────────────────────────
+  // 사용자 지시: "정미년 소재를 넣어서 해. 팔자궤도·팔자장인은 신년운세 같은 걸로,
+  // 연리지실타래는 올해 연애운·이혼수 등 연초에 할만한 소재로."
+  //
+  // 시기형 소재라서 CLAUDE.md의 삼재 사고와 같은 구멍 위에 정확히 올라앉는다 - 연도도,
+  // 간지도, 입춘 날짜도 전부 sajuYearFacts가 계산해서 넘기고, 생성된 글은
+  // sajuClaimChecker의 신규 검사 3종(간지년/입춘/띠-관계)으로 다시 대조한다.
+  {
+    id: "sinnyeon-ganji",
+    label: "신년 세운 총론(그 해 간지)",
+    format: "시기형",
+    build(dateKey) {
+      const ty = targetYearOf(dateKey);
+      const yp = Y.getYearPillar(ty);
+      const ip = Y.getIpchun(ty);
+      const now = getVerifiedCalendarFacts(dateKey);
+      const flow = SAENG[yp.stemElement] === yp.branchElement
+        ? `천간 ${yp.stem}(${yp.stemElement})이 지지 ${yp.branch}(${yp.branchElement})${particle(yp.branchElement, "을", "를")} 생한다(${yp.stemElement}생${yp.branchElement}) - 위가 아래를 돕는 구조다.`
+        : GEUK[yp.stemElement] === yp.branchElement
+          ? `천간 ${yp.stem}(${yp.stemElement})이 지지 ${yp.branch}(${yp.branchElement})${particle(yp.branchElement, "을", "를")} 극한다(${yp.stemElement}극${yp.branchElement}) - 위가 아래를 누르는 구조다.`
+          : `천간 ${yp.stem}(${yp.stemElement})과 지지 ${yp.branch}(${yp.branchElement})의 오행 관계는 생도 극도 아니다.`;
+      return `[검증된 사실 - ${ty}년 세운(신년)]
+그 해 간지: ${yp.ganji}년 — 천간 ${yp.stem}은 ${yp.stemYinYang}${yp.stemElement}(${yp.stemElement}), 지지 ${yp.branch}는 ${yp.branchYinYang}${yp.branchElement}(${yp.branchElement}). 띠는 ${yp.animal}띠다.
+오행 구조: ${flow}
+명리에서 해가 바뀌는 시점(반드시 이대로): 1월 1일이 아니라 입춘이다. ${ty}년 입춘은 ${ip.label}이다.
+→ 그러므로 ${ty}년 1월 1일부터 ${ip.month}월 ${ip.day}일 ${ip.hour}시 ${String(ip.minute).padStart(2, "0")}분까지는 명리로는 아직 ${Y.getYearPillar(ty - 1).ganji}년이다. 이 날짜·시각 말고 다른 절기 이름이나 절기 날짜는 **절대 쓰지 말 것**(사실로 주어지지 않은 값이다).
+${ipchunProofLine(ip, Y.getYearPillar(ty - 1).ganji, yp.ganji)}
+글을 쓰는 시점: ${dateKey} = ${now.korean}
+의미: ${yp.ganji}년은 ${yp.animal}띠 해다. "그 해 띠가 곧 그 해 운"이 아니라, 그 해 간지가 **내 원국의 어느 글자와 어떻게 얽히느냐**가 운을 만든다. 같은 ${yp.ganji}년이어도 사람마다 갈리는 이유가 이것이다.`;
+    },
+  },
+  {
+    id: "sinnyeon-ddi",
+    label: "신년 띠별 세운 관계",
+    format: "시기형",
+    build(dateKey) {
+      const ty = targetYearOf(dateKey);
+      const yp = Y.getYearPillar(ty);
+      const rows = Y.getZodiacYearRelations(ty).filter((z) => z.relations.length);
+      // 관계가 있는 띠 중 하나를 뽑되, 같은 종류만 반복되지 않게 관계 종류로 먼저 뽑는다.
+      const kinds = [...new Set(rows.flatMap((z) => z.relations.map((r) => r.kind)))];
+      const kind = pickRandom(kinds);
+      const picked = rows.filter((z) => z.relations.some((r) => r.kind === kind));
+      const animals = picked.map((z) => z.animal);
+      const detail = picked[0].relations.find((r) => r.kind === kind).detail;
+      const yearsLine = animalYearsLine(picked.map((z) => z.branchIndex));
+      const MEANING = {
+        충: "충은 그 자리를 흔든다. 자리가 흔들리니 이동·변화·정리가 생기는데, 원국이 단단하면 묵은 걸 털어내는 쪽으로, 약하면 끌려다니는 쪽으로 갈린다.",
+        육합: "육합은 그 자리를 묶는다. 묶이니 관계·계약·인연이 성사되기 쉬운데, 반대로 이미 묶여 있던 게 더 안 풀리기도 한다.",
+        삼합: "삼합(반합)은 같은 방향으로 힘을 모은다. 하려던 일에 사람과 기회가 붙는 해다.",
+        방합: "방합은 같은 계절의 기운이 몰리는 것이다. 한쪽 오행이 과하게 쏠려서, 그 오행이 이미 많은 사람에겐 부담이 된다.",
+        파: "파는 깨뜨린다. 크게 무너지는 게 아니라 금이 가는 쪽 - 틀어지고 어긋나는 일이 잦아진다.",
+        해: "해는 서로를 갉는다. 큰 사건보다 신경이 계속 쓰이는 소모가 생긴다.",
+        형: "형은 다툼·시비·수술처럼 '찔러서 드러나는' 일이다. 숨어 있던 문제가 표면으로 올라온다.",
+        원진: "원진은 이유를 대기 어려운 거북함이다. 특별한 사건이 없는데 사람이 불편해진다.",
+        자형: "자형(自刑)은 같은 글자가 겹쳐서 스스로를 찌르는 것이다. 밖에서 오는 문제가 아니라 자기 성질이 자기를 힘들게 하는 해다.",
+        "같은 글자": "그 해 지지가 내 띠와 같은 글자다. 자기 기운이 겹쳐 강해지는 만큼 고집도 세지고, 원국에 그 오행이 이미 많으면 과해진다.",
+      };
+      return `[검증된 사실 - ${ty}년(${yp.ganji}년) 띠별 세운 관계]
+그 해 지지: ${yp.branch}(${yp.branchElement})
+대상 띠: ${animals.map((a) => a + "띠").join("·")}
+관계: ${kind} — ${detail}
+${yearsLine}
+판별법: 그 해 지지(${yp.branch})와 내 띠(년지)가 어떤 관계인지로 본다. 위 띠는 ${gwa(yp.branch)} ${kind} 관계다.
+${SELF_KINDS.has(kind) ? samhapProofLine(picked[0].branchIndex) : zodiacProofLine(picked[0].branch, yp.branch, kind)}
+의미: ${MEANING[kind] || ""}
+반드시 쓸 것: 띠가 같아도 **원국 안에 그 글자가 몇 개 있고 어느 기둥에 있느냐**에 따라 체감이 완전히 다르다. 띠 하나로 그 해 운이 정해지지 않는다.`;
+    },
+  },
+  {
+    id: "sinnyeon-samjae",
+    label: "신년 삼재 현황",
+    format: "시기형",
+    build(dateKey) {
+      const ty = targetYearOf(dateKey);
+      const yp = Y.getYearPillar(ty);
+      const all = Y.getSamjaeOverview(ty);
+      const current = all.filter((g) => g.status === "current");
+      const next = all.filter((g) => g.startsNextYear);
+      // 쓸 수 있는 각도: ① 올해 삼재인 띠(몇 년째인지) ② 내년부터 시작하는 띠
+      const pool = [...current.map((g) => ({ g, angle: "current" })), ...next.map((g) => ({ g, angle: "next" }))];
+      const { g, angle } = pickRandom(pool);
+      const yearsLine = animalYearsLine(g.animals.map((a) => ANIMALS.indexOf(a)));
+      // ★ 상대 표현("올해/내년부터")은 **글이 게시되는 해**와 다루는 해가 같을 때만 쓴다.
+      //   12월에 다음 해 신년 글을 쓰면 ty가 게시 연도보다 1 크다 - 그때 "내년부터"라고 쓰면
+      //   독자가 읽는 시점 기준으로는 내후년이 되고, 검사기도 게시일 기준으로 읽어 반려한다
+      //   (2026-12-26 전 분기 측정에서 12월 기준일 10건이 여기 걸렸다).
+      const writtenYear = Number(String(dateKey).slice(0, 4));
+      const sameYear = writtenYear === ty;
+      const relNote = sameYear
+        ? ""
+        : ` 단, 이 글은 ${writtenYear}년에 게시된다 - "올해/내년/작년" 같은 상대 표현은 쓰지 말고 **연도를 숫자로** 쓸 것.`;
+      const timing =
+        angle === "current"
+          ? `시기(반드시 이대로): 이 삼재는 ${g.startYear}년에 시작해서 ${g.endYear}년에 끝난다. ${ty}년은 ${g.nthYear}년째 - ${g.nthLabel}다.${g.nthYear === 3 ? ` 즉 ${ty}년이 **마지막 해**다.` : ""}${relNote}`
+          : `시기(반드시 이대로): 이 삼재는 ${g.startYear}년에 시작해서 ${g.endYear}년에 끝난다. ${ty}년 기준으로는 아직 시작 안 했다${sameYear ? "(즉 **내년부터**다)" : ""}. 직전 삼재는 ${g.prevEndYear}년에 끝났다.${relNote}`;
+      return `[검증된 사실 - ${ty}년(${yp.ganji}년) 삼재]
+대상 띠: ${g.years} (${g.groupName})
+${yearsLine}
+삼재에 해당하는 방합: ${g.banghap}
+판별법: ${g.years}는 ${g.banghap} 3년 동안 삼재를 겪는다(정통 방합 기준 공식).
+${timing}
+${samhapProofLine(ANIMALS.indexOf(g.animals[0]))}
+금지: **이 글은 위 띠만 다룬다.** 다른 띠의 삼재 연도는 사실로 주어지지 않았으므로 한 글자도 쓰지 말 것(연도를 추측해 쓰면 틀린 글이 된다 - 2026-10-06에 실제로 답글 28건 중 24건이 틀렸다는 지적을 받았다).
+의미: 삼재라고 다 나쁜 게 아니다. 원국에 그 삼재 방합 오행이 이미 자리잡고 있으면 오히려 정리·결실의 시기로 풀리기도 한다. 겁부터 주지 말고 "어느 쪽으로 쓰이는지가 갈린다"로 쓸 것.`;
+    },
+  },
+  {
+    id: "sinnyeon-ilgan",
+    label: "신년 일간별 세운 십성",
+    format: "시기형",
+    build(dateKey) {
+      const ty = targetYearOf(dateKey);
+      const yp = Y.getYearPillar(ty);
+      const rows = Y.getIlganYearRelations(ty);
+      const group = pickRandom([...new Set(rows.map((r) => r.sipseong))]);
+      const picked = rows.filter((r) => r.sipseong === group);
+      const MEANING = {
+        비겁: "비겁은 나와 같은 기운 - 경쟁자이자 동료다. 사람이 붙는 해지만 나눠 쓰는 해이기도 하다.",
+        식상: "식상은 내가 밖으로 내보내는 기운 - 표현·생산·활동이다. 말이 많아지고 일을 벌이게 된다.",
+        재성: "재성은 내가 다스리는 기운 - 재물과 현실적인 결과다. 다만 신약하면 다스리려다 지친다.",
+        관성: "관성은 나를 누르는 기운 - 규율·책임·직장·시험이다. 감당하면 자리가 올라가고, 못 감당하면 압박이 된다.",
+        인성: "인성은 나를 돕는 기운 - 배움·문서·어른의 도움이다. 과하면 생각만 많아지고 실행이 줄어든다.",
+      };
+      return `[검증된 사실 - ${ty}년(${yp.ganji}년) 일간별 세운]
+그 해 천간: ${yp.stem}(${yp.stemYinYang}${yp.stemElement})
+대상 일간: ${picked.map((r) => `${r.stem}(${r.element})`).join(", ")} 일간
+그 해 천간이 이 일간들에게 해당하는 십성(반드시 이대로, 스스로 바꿔 판단하지 말 것): ${group}
+${picked.filter((r) => r.stemHap || r.stemChung).map((r) => `추가 사실: ${r.stem} 일간은 그 해 천간과 ${r.stemHap || r.stemChung}.`).join("\n") || "추가 사실: 이 일간들은 그 해 천간과 합·충 관계가 없다."}
+판별법: 일간(태어난 날의 첫 글자)과 그 해 천간의 오행 관계로 십성이 정해진다. ${eun(yp.stemElement)} 위 일간들에게 ${group}이다.
+${tenGodProofLine(picked[0].stem, yp.stemElement, group)}
+의미: ${MEANING[group]}
+반드시 쓸 것: 일간이 같아도 **그 십성이 원국에서 이미 많은지 적은지**에 따라 같은 해가 반대로 작용한다. 그래서 일간만으로는 "올해 어떻다"가 안 나온다.`;
+    },
+  },
+  {
+    id: "sinnyeon-baeujagung",
+    label: "신년 배우자궁(일지) 충·합",
+    format: "시기형",
+    build(dateKey) {
+      const ty = targetYearOf(dateKey);
+      const yp = Y.getYearPillar(ty);
+      const sp = Y.getSpousePalaceFacts(ty);
+      const which = pickRandom(["chung", "hap"]);
+      const side = sp[which];
+      const kind = which === "chung" ? "충" : "육합";
+      const meaning =
+        which === "chung"
+          ? `충은 그 자리를 흔든다. 배우자궁이 흔들리면 관계가 끝난다는 뜻이 아니라, **덮어두고 지나온 문제가 올라온다**는 뜻이다. 이미 금이 가 있던 관계는 결론이 나고, 멀쩡하던 관계는 이사·이직·독립처럼 '자리를 옮기는 일'로 풀리기도 한다. 한쪽으로 단정하지 말 것.`
+          : `육합은 그 자리를 묶는다. 배우자궁이 묶이면 인연이 성사되기 쉽다(만남·재회·결혼). 반대로 이미 끝내려던 관계가 안 끊어지고 질질 끌리기도 한다. 좋은 쪽으로만 쓰지 말 것.`;
+      return `[검증된 사실 - ${ty}년(${yp.ganji}년) 배우자궁]
+배우자궁이란: 사주 네 기둥 중 **일지**(태어난 날 간지의 아랫글자)다. 전통적으로 배우자·동반자 자리로 본다.
+그 해 지지: ${yp.branch}
+${kind} 관계: ${side.label} — 일지가 ${side.branch}인 사람이 ${ty}년 지지 ${yp.branch}${particle(yp.branch, "과", "와")} ${kind}한다.
+성립 일주(이 중 하나가 내 일주면 성립 - 60갑자에서 일지가 ${side.branch}인 일주는 이 다섯 개뿐이다): ${side.ilju.join("·")}
+${iljiProofLine(side.ilju[0], yp.branch, kind)}
+의미: ${meaning}
+반드시 쓸 것: 일지는 **태어난 날**이라 띠(태어난 해)로는 알 수 없다. 자기 일주를 모르면 성립하는지 확인할 수 없다 - 이 점을 독자가 알게 쓸 것(그게 상담이 필요한 이유다).
+금지: 이혼·이별을 단정하거나 예고하지 말 것. "흔들린다/드러난다/결론이 난다"까지만 쓰고, 어느 쪽인지는 원국 전체와 대운을 봐야 한다고 쓴다.`;
     },
   },
 ];
@@ -688,7 +929,15 @@ const CLOSING_STYLES = [
 // 2026-09-23 우리 채널 실측(계정당 110여 건)에서 뽑은 "터진 글 공식". CLAUDE.md의
 // "우리 채널에서 실제로 터진 글 공식" 항목과 같은 내용이며, hitFormula 옵션을 켜면
 // 이 규칙이 시스템 프롬프트에 추가된다. 10월부터는 기본값으로 쓸 예정.
-const HIT_FORMULA_TOPIC_IDS = ["yeokma", "dohwa", "hwagae", "samjae", "wonjin"]; // 띠 기반 = 연도 지목이 가능한 소재
+// 띠 기반 = 연도 지목이 가능한 소재. 공식 글(기본 80%)은 이 안에서만 뽑으므로, 여기에
+// 없는 소재는 비공식 20%에서만 나온다 - 2026-12-26에 신년 소재를 넣으면서 **띠 기반인 둘**을
+// 같이 넣었다(안 넣으면 1월 글의 80%가 전부 기존 소재가 된다).
+// sinnyeon-ganji(그 해 총론)·sinnyeon-ilgan(일간)·sinnyeon-baeujagung(일주)은 띠 지목이
+// 아니라 공식 1번(띠 3개 + 출생연도 괄호)이 성립하지 않으므로 넣지 않는다.
+// sinnyeon-baeujagung(일주 지목)은 공식 규칙 1번의 **예외2**로 넣었다 - 띠 대신 일주 5개를
+// 직접 부른다. 사용자가 연리지에 "이혼수" 소재를 명시적으로 요청했는데, 공식 풀 밖에 두면
+// 비공식 20%에서만 나와 62건 중 7건 정도밖에 안 된다.
+const HIT_FORMULA_TOPIC_IDS = ["yeokma", "dohwa", "hwagae", "samjae", "wonjin", "sinnyeon-ddi", "sinnyeon-samjae", "sinnyeon-baeujagung"];
 // 2026-10-30: 훅을 5개 → 10개로 넓혔다. 공식의 핵심은 "띠 3개 + 출생연도 괄호 + 2단 판별"이고
 // 그건 아래 훅 전부와 같이 쓸 수 있다. 5개만 돌리니 제목 골격이 한 가지로 수렴했다(실측:
 // "<이 세 띠, OO살 TOP 3다>"가 10월에 계정별 20~38%). themeGroup은 소재를 2~3개 묶어서
@@ -707,9 +956,15 @@ const HIT_FORMULA_RULE = `
    연도 없이 띠 이름만 쓰지 않는다 - 독자가 2초 안에 자기를 찾게 만드는 게 목적이다.
    **예외: 이번 훅이 갈림길형(forkPath)이면 반대로 한다** - 띠 3개를 묶지 말고 "1993년생 닭띠"
    처럼 연도 하나 + 띠 하나만 좁게 지목한다(2026-11-12 벤치마크 실측: 그 구조에선 단일 지목이 강하다).
+   **예외2: [검증된 사실]의 지목 대상이 띠가 아니라 "성립 일주"면**(배우자궁 소재 등) 띠·출생연도를
+   쓰지 말고 **그 일주 다섯 개를 그대로 부른다**("을축·정축·기축·신축·계축"). 일주는 태어난 날이라
+   출생연도로 환산할 수 없다 - 억지로 띠·연도를 붙이면 틀린 글이 된다. 실측상 일주를 직접 지목한
+   글도 충분히 터졌다(팔자장인 "경진·경술·임진·임술" 5,068회).
 2) "2단 판별" 구조를 반드시 쓴다. 먼저 띠로 1차 지목해서 끌어들인 다음("이 셋 아니면 아예
    해당도 안 됩니다" 류), "근데 이 띠라고 다 해당되는 건 아니다 - 원국에 OO 자리가 있어야
    성립한다"로 2차 조건을 건다. 이 2차 조건 공개를 클리프행어 지점으로 삼는다.
+   일주 지목 글(예외2)에서는 1차가 "이 다섯 일주", 2차가 "자기 일주는 태어난 날로 정해지니
+   생년월일을 봐야 안다"가 된다 - 그게 그대로 상담 필연성이 된다.
 3) 순위(TOP 3 / 자리별 1~3위)는 **훅 형태가 순위형(topRank)일 때만** 쓴다. 그때는 3위 → 1위
    역순으로 공개한다. 그 외 훅에서는 순위를 매기지 말고, 제목에 "TOP 3"·"TOP3"·"1위"를
    넣지 않는다 - 이 골격 하나가 과용되어 노출이 떨어진 것이 실측으로 확인됐다.
@@ -1068,4 +1323,4 @@ function pickHookFormatIds(count, hookIds = HOOK_FORMATS.map((h) => h.id)) {
 // TOPICS는 테스트가 사실 블록을 직접 검증할 수 있게 함께 내보낸다
 module.exports = {
   TOPICS, writeThreadDraft, TOPICS, HOOK_FORMATS, CTA_POOL, CTA_POOL_BANMAL, COMMENT_CTA_POOL, COMMENT_CTA_POOL_BANMAL, BANNED_BENCHMARK_PHRASES,
-  HIT_FORMULA_TOPIC_IDS, HIT_FORMULA_HOOK_IDS, pickTopicIds, pickHookFormatIds, findOverusedTitleShape };
+  HIT_FORMULA_TOPIC_IDS, HIT_FORMULA_HOOK_IDS, NEW_YEAR_TOPIC_IDS, pickTopicIds, pickHookFormatIds, findOverusedTitleShape };

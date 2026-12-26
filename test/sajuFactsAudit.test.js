@@ -73,7 +73,7 @@ test("신살 판별표가 정통 표 그대로다(바뀌면 바로 깨지게 고
   assert.strictEqual(F.getWonjinPartner(B.사), B.술);
 });
 
-test("소재 13개의 사실 블록에 undefined/NaN이 섞이지 않는다", () => {
+test("모든 소재의 사실 블록에 undefined/NaN이 섞이지 않는다", () => {
   for (const topic of TOPICS) {
     for (let i = 0; i < 30; i++) {
       const block = topic.build("2026-10-20");

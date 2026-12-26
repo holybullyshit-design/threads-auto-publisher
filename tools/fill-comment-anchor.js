@@ -20,10 +20,13 @@ const accountsStore = require("../server/lib/accountsStore");
 const { readSchedule, writeSchedule } = require("../server/lib/githubStore");
 const { writeDraft } = require("../server/skills/sajuDraftWriter");
 
+// 하루 3개 · 오전/오후/저녁 배치(2026-12-26 사용자 지시). 시간 규칙은 이 모듈이 유일한 출처다 -
+// fill-schedule.js와 같은 파일을 읽으므로 한쪽만 바뀌어 어긋날 일이 없다.
+const Bands = require("./lib/dailyBands");
+
 const SUPPORTED = ["연리지 실타래", "아해사주"];
 const RETRY_ATTEMPTS = 3;
-const MIN_GAP = 122; // 분 - 초 단위 반올림 여유 2분 포함(fill-schedule.js의 planDayTimes와 동일)
-const MAX_GAP = 180;
+const MIN_GAP = Bands.MIN_GAP;
 const DAY_END = 22 * 60;
 
 const DRY_RUN = process.argv.includes("--dry-run");
@@ -50,25 +53,20 @@ function hhmm(totalMinutes) {
 }
 
 // 그 날 기존 글 시각(분, KST)들을 받아서 앵커를 놓을 분(分)을 고른다. 못 찾으면 null.
+//
+// 2026-12-26 개정: 예전에는 "그 날 마지막 글 뒤 2~3시간"에 붙였다(하루 5개 시절, 앵커가
+// 자연스럽게 저녁으로 갔다). 하루 3개가 되면서 그러면 앵커만 늘 마지막 구간에 고정되고,
+// fill-schedule.js가 쓰는 구간 배치와도 어긋난다. 이제 **비어 있는 구간**에 넣는다 -
+// 그래서 날마다 앵커가 오전일 수도, 오후일 수도, 저녁일 수도 있다.
 function planAnchorMinute(existingMins) {
+  const picked = Bands.planBandMinutes(existingMins, 1);
+  if (picked) return picked[0];
+  // 구간이 전부 찼으면(그 날 이미 3개) 예전 방식으로 마지막 글 뒤에 붙여본다 - 최소 간격과
+  // 22시 마지노선은 그대로 지킨다. 그래도 자리가 없으면 그 날은 건너뛴다.
   const sorted = existingMins.slice().sort((a, b) => a - b);
-  if (sorted.length === 0) return 17 * 60 + Math.floor(Math.random() * 60); // 17:00~17:59(기존 묶음과 같은 결)
+  if (!sorted.length) return null;
   const last = sorted[sorted.length - 1];
-  // 1순위: 마지막 글 뒤 2~3시간
-  if (last + MIN_GAP <= DAY_END) {
-    const hi = Math.min(last + MAX_GAP, DAY_END);
-    return last + MIN_GAP + Math.random() * (hi - (last + MIN_GAP));
-  }
-  // 2순위: 글 사이에 4시간 이상 벌어진 구간이 있으면 그 가운데
-  for (let i = 1; i < sorted.length; i++) {
-    if (sorted[i] - sorted[i - 1] >= MIN_GAP * 2) {
-      const lo = sorted[i - 1] + MIN_GAP;
-      const hi = sorted[i] - MIN_GAP;
-      return lo + Math.random() * (hi - lo);
-    }
-  }
-  // 3순위: 첫 글보다 2시간 이상 앞이 비어 있으면 그 앞(단, 07시 이후)
-  if (sorted[0] - MIN_GAP >= 7 * 60) return 7 * 60 + Math.random() * (sorted[0] - MIN_GAP - 7 * 60);
+  if (last + MIN_GAP <= DAY_END) return last + MIN_GAP + Math.random() * Math.min(58, DAY_END - (last + MIN_GAP));
   return null;
 }
 
