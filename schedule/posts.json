@@ -57890,10 +57890,13 @@
     "scheduledAt": "2026-12-26T04:33:00.000Z",
     "createdAt": "2026-11-30T06:00:59.901Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17990840229121026",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17990840229121026"
+    ]
   },
   {
     "id": "f9e2f2d9-fc65-426b-ba34-8e4f67002522",
