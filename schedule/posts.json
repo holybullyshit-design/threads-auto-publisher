@@ -53715,10 +53715,13 @@
     "scheduledAt": "2026-12-26T22:23:00.000Z",
     "createdAt": "2026-11-30T03:46:10.896Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18111286685373636",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18111286685373636"
+    ]
   },
   {
     "id": "52a2e33b-38fd-4bb6-b0d3-d8057886b2ea",
