@@ -53691,10 +53691,13 @@
     "scheduledAt": "2026-12-26T06:54:00.000Z",
     "createdAt": "2026-11-30T03:45:24.630Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17932823127443058",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17932823127443058"
+    ]
   },
   {
     "id": "801e6864-2e15-4c03-90c0-7c9f5a36a84c",
