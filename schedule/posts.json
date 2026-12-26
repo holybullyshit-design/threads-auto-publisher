@@ -57949,11 +57949,14 @@
     "scheduledAt": "2026-12-26T09:13:00.000Z",
     "createdAt": "2026-11-30T06:02:50.062Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17999085981065715",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17999085981065715"
+    ]
   },
   {
     "id": "c6d60bb1-a641-4cae-ae14-432fd4d3a8ee",
