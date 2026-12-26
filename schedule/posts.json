@@ -59850,10 +59850,13 @@
     "scheduledAt": "2026-12-26T22:17:00.000Z",
     "createdAt": "2026-11-30T07:42:01.016Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18033392510877663",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18033392510877663"
+    ]
   },
   {
     "id": "a84d9192-ef95-4c95-a85b-d4b5f2ccdb2c",
