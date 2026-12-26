@@ -63545,10 +63545,13 @@
     "scheduledAt": "2026-12-26T05:25:00.000Z",
     "createdAt": "2026-12-26T01:36:27.743Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18193919617412382",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18193919617412382"
+    ]
   },
   {
     "id": "ce1a0473-b8cd-4fc8-9147-3fcef76e3f61",
