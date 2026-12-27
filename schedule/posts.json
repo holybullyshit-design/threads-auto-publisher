@@ -53787,10 +53787,13 @@
     "scheduledAt": "2026-12-27T05:10:00.000Z",
     "createdAt": "2026-11-30T03:48:41.629Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17973922548197397",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17973922548197397"
+    ]
   },
   {
     "id": "3200b556-5d56-4eba-af6a-ea633cd8fbbd",
