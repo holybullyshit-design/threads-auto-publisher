@@ -58013,10 +58013,13 @@
     "scheduledAt": "2026-12-27T01:46:00.000Z",
     "createdAt": "2026-11-30T06:04:29.546Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18172405537531217",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18172405537531217"
+    ]
   },
   {
     "id": "618ec2f3-d51a-4360-89e6-08db5fd7af52",
