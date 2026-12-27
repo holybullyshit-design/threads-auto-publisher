@@ -58102,11 +58102,14 @@
     "scheduledAt": "2026-12-27T09:48:00.000Z",
     "createdAt": "2026-11-30T06:06:38.944Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18146744296620592",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18146744296620592"
+    ]
   },
   {
     "id": "7921c9b2-ae26-4ed6-92e1-c0ed3991021b",
