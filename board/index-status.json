@@ -63,7 +63,7 @@
      "coverage": "Redirect error",
      "fetch": "REDIRECT_ERROR",
      "lastCrawl": "2026-11-16T06:48:16Z",
-     "checkedAt": "2026-12-26T14:56:14.025Z"
+     "checkedAt": "2026-12-27T21:47:26.532Z"
     },
     "https://hirecurator.blogspot.com/2026/11/7-11-20-18.html": {
      "verdict": "NEUTRAL",
@@ -879,5 +879,5 @@
    }
   }
  },
- "updatedAt": "2026-12-27T15:23:16.094Z"
+ "updatedAt": "2026-12-27T21:47:26.532Z"
 }
