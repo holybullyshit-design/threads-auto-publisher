@@ -59916,11 +59916,14 @@
     "scheduledAt": "2026-12-27T09:20:00.000Z",
     "createdAt": "2026-11-30T07:42:20.559Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18100107629165315",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18100107629165315"
+    ]
   },
   {
     "id": "1a8ea0d7-521c-4fd9-8c9a-91f7b9684971",
