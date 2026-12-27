@@ -63631,10 +63631,13 @@
     "scheduledAt": "2026-12-27T04:07:00.000Z",
     "createdAt": "2026-12-26T01:37:02.259Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17879120286641593",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17879120286641593"
+    ]
   },
   {
     "id": "74273db0-1453-4692-9a89-8ad73e0770dd",
