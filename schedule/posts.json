@@ -58044,10 +58044,13 @@
     "scheduledAt": "2026-12-27T04:36:00.000Z",
     "createdAt": "2026-11-30T06:05:20.537Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18506552455108628",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18506552455108628"
+    ]
   },
   {
     "id": "bd213ac4-893a-4c10-9167-8dee75f06059",
