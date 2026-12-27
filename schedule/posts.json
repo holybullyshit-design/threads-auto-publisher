@@ -53811,10 +53811,13 @@
     "scheduledAt": "2026-12-27T22:48:00.000Z",
     "createdAt": "2026-11-30T03:49:31.910Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18188257591440650",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18188257591440650"
+    ]
   },
   {
     "id": "927ad7f4-c1a7-43a6-a107-ccde2723f8ea",
