@@ -53838,10 +53838,13 @@
     "scheduledAt": "2026-12-28T01:17:00.000Z",
     "createdAt": "2026-11-30T03:50:28.624Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18033157592867191",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18033157592867191"
+    ]
   },
   {
     "id": "58bb2947-ccde-40a8-b8dc-cda712e7dab0",
