@@ -58233,10 +58233,13 @@
     "scheduledAt": "2026-12-28T06:50:00.000Z",
     "createdAt": "2026-11-30T06:10:02.633Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17960422845036205",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17960422845036205"
+    ]
   },
   {
     "id": "1f4cad9c-511e-4e5e-94e8-9dfa1ed38595",
