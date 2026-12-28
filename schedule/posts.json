@@ -58201,10 +58201,13 @@
     "scheduledAt": "2026-12-28T03:58:00.000Z",
     "createdAt": "2026-11-30T06:09:06.616Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18103092839690223",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18103092839690223"
+    ]
   },
   {
     "id": "8d99896f-2d7e-483a-b585-b1514ba2c2c7",
