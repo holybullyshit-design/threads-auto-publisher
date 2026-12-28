@@ -53920,10 +53920,13 @@
     "scheduledAt": "2026-12-28T23:41:00.000Z",
     "createdAt": "2026-11-30T03:52:40.381Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18029290910718014",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18029290910718014"
+    ]
   },
   {
     "id": "b4ae9f0b-4f01-4162-8c45-aef937cfdf57",
