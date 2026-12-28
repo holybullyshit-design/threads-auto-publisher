@@ -58259,11 +58259,14 @@
     "scheduledAt": "2026-12-28T08:55:00.000Z",
     "createdAt": "2026-11-30T06:11:04.113Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18064491287807409",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18064491287807409"
+    ]
   },
   {
     "id": "5825930c-d28c-4f24-a3a5-d0aee67388c3",
