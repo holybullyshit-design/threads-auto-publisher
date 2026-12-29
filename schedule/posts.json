@@ -58412,11 +58412,14 @@
     "scheduledAt": "2026-12-29T08:13:00.000Z",
     "createdAt": "2026-11-30T06:15:10.951Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18150977665594637",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18150977665594637"
+    ]
   },
   {
     "id": "c6ae4978-1136-492c-9521-fa6161706797",
