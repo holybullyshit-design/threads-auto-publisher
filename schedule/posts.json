@@ -60145,11 +60145,14 @@
     "scheduledAt": "2026-12-29T08:51:00.000Z",
     "createdAt": "2026-11-30T07:45:16.198Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18038468270676250",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18038468270676250"
+    ]
   },
   {
     "id": "68333e5e-97fe-426b-867a-4f24f954b2a0",
