@@ -58318,10 +58318,13 @@
     "scheduledAt": "2026-12-29T01:17:00.000Z",
     "createdAt": "2026-11-30T06:12:41.543Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18136881100801997",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18136881100801997"
+    ]
   },
   {
     "id": "0ed27979-fd70-44e5-83d3-5cd7b49d83cd",
