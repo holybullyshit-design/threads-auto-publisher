@@ -63817,10 +63817,13 @@
     "scheduledAt": "2026-12-29T03:44:00.000Z",
     "createdAt": "2026-12-26T01:37:55.685Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18028477382953838",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18028477382953838"
+    ]
   },
   {
     "id": "75e2e4aa-7ca9-4bc0-88d4-41abdf249c4e",
