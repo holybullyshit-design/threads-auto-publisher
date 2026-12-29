@@ -58380,10 +58380,13 @@
     "scheduledAt": "2026-12-29T05:32:00.000Z",
     "createdAt": "2026-11-30T06:14:26.805Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18138992248747285",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18138992248747285"
+    ]
   },
   {
     "id": "cd42abe1-0c2c-46c3-bf29-063b3cb05a5f",
