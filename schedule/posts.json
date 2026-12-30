@@ -58507,10 +58507,13 @@
     "scheduledAt": "2026-12-30T03:59:00.000Z",
     "createdAt": "2026-11-30T06:17:52.952Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17882343372636897",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17882343372636897"
+    ]
   },
   {
     "id": "eb780358-8ab3-4200-a1dd-01f9c5c2a0e2",
