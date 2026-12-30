@@ -63915,10 +63915,13 @@
     "scheduledAt": "2026-12-30T04:48:00.000Z",
     "createdAt": "2026-12-26T01:38:17.102Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18481601113191579",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18481601113191579"
+    ]
   },
   {
     "id": "c112e007-c65f-47c1-8a76-38ea14fb3ca2",
