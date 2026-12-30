@@ -54106,10 +54106,13 @@
     "scheduledAt": "2026-12-30T06:41:00.000Z",
     "createdAt": "2026-11-30T03:59:11.235Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18123094435999907",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18123094435999907"
+    ]
   },
   {
     "id": "7120550d-573a-4c34-a323-61a18cb198e5",
