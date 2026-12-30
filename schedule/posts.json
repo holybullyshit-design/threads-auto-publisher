@@ -60246,11 +60246,14 @@
     "scheduledAt": "2026-12-30T08:43:00.000Z",
     "createdAt": "2026-11-30T07:46:30.350Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18033874784872108",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18033874784872108"
+    ]
   },
   {
     "id": "fb4a456f-c595-4eb0-81cd-f8d5110155b2",
