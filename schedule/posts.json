@@ -58591,10 +58591,13 @@
     "scheduledAt": "2026-12-30T22:07:00.000Z",
     "createdAt": "2026-11-30T06:20:19.812Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17971410081208189",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17971410081208189"
+    ]
   },
   {
     "id": "6dafbba1-c1a8-41cb-8487-0a9409fec2a6",
