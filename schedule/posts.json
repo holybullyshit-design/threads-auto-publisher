@@ -60181,10 +60181,13 @@
     "scheduledAt": "2026-12-29T23:46:00.000Z",
     "createdAt": "2026-11-30T07:46:03.200Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18051405341833945",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18051405341833945"
+    ]
   },
   {
     "id": "62b73b2f-04af-4b53-ba9f-15beb182f166",
