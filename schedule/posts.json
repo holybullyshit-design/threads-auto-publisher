@@ -64067,10 +64067,13 @@
     "scheduledAt": "2026-12-31T22:38:00.000Z",
     "createdAt": "2026-12-26T01:39:14.145Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18148471870719651",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18148471870719651"
+    ]
   },
   {
     "id": "a046b831-5024-41c2-9dc7-bd3bde586dee",
