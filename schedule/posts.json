@@ -60365,11 +60365,14 @@
     "scheduledAt": "2026-12-31T09:32:00.000Z",
     "createdAt": "2026-11-30T07:48:16.232Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17931419688204465",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17931419688204465"
+    ]
   },
   {
     "id": "d5ec0ab2-2e95-46b4-8183-faded9825d2e",
