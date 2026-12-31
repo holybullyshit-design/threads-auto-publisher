@@ -54162,10 +54162,13 @@
     "scheduledAt": "2026-12-31T00:55:00.000Z",
     "createdAt": "2026-11-30T04:02:18.058Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18111316787639541",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18111316787639541"
+    ]
   },
   {
     "id": "eebb1748-cc64-4a52-9f86-46ff93fc5c27",
