@@ -54190,10 +54190,13 @@
     "scheduledAt": "2026-12-31T03:52:00.000Z",
     "createdAt": "2026-11-30T04:03:09.604Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18121530080143070",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18121530080143070"
+    ]
   },
   {
     "id": "215f2718-7760-4ed7-81a7-e2bc76770b37",
