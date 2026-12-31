@@ -58729,11 +58729,14 @@
     "scheduledAt": "2026-12-31T08:00:00.000Z",
     "createdAt": "2026-11-30T06:23:28.579Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18133706308842318",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18133706308842318"
+    ]
   },
   {
     "id": "97f990a1-d8fb-4ba6-bd3d-d2cbf90a7334",
