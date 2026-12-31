@@ -54218,10 +54218,13 @@
     "scheduledAt": "2026-12-31T06:13:00.000Z",
     "createdAt": "2026-11-30T04:04:05.143Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17971482053980432",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17971482053980432"
+    ]
   },
   {
     "id": "c852626b-1eed-4f0e-88f7-dcf7756d150d",
