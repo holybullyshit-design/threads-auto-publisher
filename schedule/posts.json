@@ -58624,10 +58624,13 @@
     "scheduledAt": "2026-12-31T00:20:00.000Z",
     "createdAt": "2026-11-30T06:21:13.034Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18120859964137061",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18120859964137061"
+    ]
   },
   {
     "id": "00bee975-9adc-4df0-ab23-e36c0e5bf949",
