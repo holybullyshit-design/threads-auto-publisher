@@ -64143,11 +64143,14 @@
     "scheduledAt": "2027-01-01T11:30:00.000Z",
     "createdAt": "2026-12-26T01:40:15.875Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17965938123290364",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "17965938123290364"
+    ]
   },
   {
     "id": "e103a110-16f8-44a2-a0d9-6417ab5b196d",
