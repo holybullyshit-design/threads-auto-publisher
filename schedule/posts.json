@@ -62163,10 +62163,13 @@
     "scheduledAt": "2027-01-01T23:35:00.000Z",
     "createdAt": "2026-12-26T00:53:00.088Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18098268770201848",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18098268770201848"
+    ]
   },
   {
     "id": "ff553db7-b755-449c-9843-b7747968e73c",
