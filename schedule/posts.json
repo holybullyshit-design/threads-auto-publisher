@@ -62080,10 +62080,13 @@
     "scheduledAt": "2027-01-01T00:57:00.000Z",
     "createdAt": "2026-12-26T00:51:07.084Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "17975500985965024",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "17975500985965024"
+    ]
   },
   {
     "id": "8b15df47-3771-44d7-bb65-da1e52d0e0d0",
