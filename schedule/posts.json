@@ -60390,10 +60390,13 @@
     "scheduledAt": "2027-01-01T06:48:00.000Z",
     "createdAt": "2026-12-26T00:08:26.751Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18073610615633164",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18073610615633164"
+    ]
   },
   {
     "id": "2f851e78-88e2-4739-871a-93ac29d0b06c",
