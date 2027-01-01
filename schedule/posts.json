@@ -62104,10 +62104,13 @@
     "scheduledAt": "2027-01-01T06:37:00.000Z",
     "createdAt": "2026-12-26T00:51:46.556Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18136858024704186",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18136858024704186"
+    ]
   },
   {
     "id": "118bf6ea-68b7-4bc6-91a9-b16c420188fc",
