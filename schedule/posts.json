@@ -60413,10 +60413,13 @@
     "scheduledAt": "2027-01-01T12:27:00.000Z",
     "createdAt": "2026-12-26T00:08:55.014Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18042587312858388",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18042587312858388"
+    ]
   },
   {
     "id": "43fe5b9c-c056-4b39-ae3d-0f7b6383b4db",
