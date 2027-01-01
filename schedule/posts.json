@@ -64102,10 +64102,13 @@
     "scheduledAt": "2027-01-01T05:08:00.000Z",
     "createdAt": "2026-12-26T01:39:45.744Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18121412330120739",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18121412330120739"
+    ]
   },
   {
     "id": "ceef3d78-7ab7-4dd6-a4ab-60c34517834f",
