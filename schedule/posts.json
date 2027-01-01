@@ -64173,10 +64173,13 @@
     "scheduledAt": "2027-01-01T22:04:00.000Z",
     "createdAt": "2026-12-26T01:40:43.664Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18123631712143540",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18123631712143540"
+    ]
   },
   {
     "id": "f5b0fdb2-58fd-46ef-9bff-9485b514cee1",
