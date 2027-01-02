@@ -62195,10 +62195,13 @@
     "scheduledAt": "2027-01-02T03:58:00.000Z",
     "createdAt": "2026-12-26T00:53:28.268Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18228677473338215",
     "error": null,
     "viralEngine": true,
-    "hitFormula": false
+    "hitFormula": false,
+    "chainPublishedIds": [
+      "18228677473338215"
+    ]
   },
   {
     "id": "45f2ac4f-6f26-4939-9bb2-4f28c7c9e831",
