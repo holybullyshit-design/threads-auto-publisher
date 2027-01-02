@@ -64216,10 +64216,13 @@
     "scheduledAt": "2027-01-02T05:57:00.000Z",
     "createdAt": "2026-12-26T01:41:08.378Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18663066700041469",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18663066700041469"
+    ]
   },
   {
     "id": "a6004d08-3502-4009-b79d-22d1ef9e7f37",
