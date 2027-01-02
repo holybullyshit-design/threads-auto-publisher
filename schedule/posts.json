@@ -60436,10 +60436,13 @@
     "scheduledAt": "2027-01-02T00:10:00.000Z",
     "createdAt": "2026-12-26T00:09:21.047Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18203602096400299",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18203602096400299"
+    ]
   },
   {
     "id": "8c0fc422-4259-40dc-8cd9-728f1d8bfa02",
