@@ -60461,10 +60461,13 @@
     "scheduledAt": "2027-01-02T10:45:00.000Z",
     "createdAt": "2026-12-26T00:09:54.634Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18138105539482576",
     "error": null,
     "viralEngine": true,
-    "hitFormula": true
+    "hitFormula": true,
+    "chainPublishedIds": [
+      "18138105539482576"
+    ]
   },
   {
     "id": "66495008-b40a-477f-bcd3-d5e673a6f9cb",
