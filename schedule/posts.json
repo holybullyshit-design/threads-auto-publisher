@@ -64248,11 +64248,14 @@
     "scheduledAt": "2027-01-02T10:50:00.000Z",
     "createdAt": "2026-12-26T01:41:37.945Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18126026677966544",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18126026677966544"
+    ]
   },
   {
     "id": "f15a35c3-a324-4f6f-8c95-1893f60c9def",
