@@ -62230,11 +62230,14 @@
     "scheduledAt": "2027-01-02T11:45:00.000Z",
     "createdAt": "2026-12-26T00:53:56.448Z",
     "publishedAt": null,
-    "publishedId": null,
+    "publishedId": "18109589504646951",
     "error": null,
     "viralEngine": true,
     "hitFormula": true,
-    "commentCta": true
+    "commentCta": true,
+    "chainPublishedIds": [
+      "18109589504646951"
+    ]
   },
   {
     "id": "29336481-e70c-4fec-9876-8f8551f8f51b",
